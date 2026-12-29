@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 54 — Power Electronics & Electric Drives Engineering Lab"
+abstract: "Interactive bilingual university lab: DC-DC buck/boost/buck-boost converters with CCM/DCM boundary and labelled capacitor ripple; single/three-phase diode rectifiers and thyristor bridge versus firing angle under labelled continuous conduction; SPWM inverter with numerically generated waveform, DFT fundamental/harmonics to h=200, total unfiltered THD and labelled dead-time error; DC motor chopper drive with speed-torque line; induction motor V/f with labelled approximate Kloss torque; semiconductor conduction/switching losses and steady-state thermal design; magnetics with AL turns, flux density, saturation margin and flyback energy; strict waveform CSV power/PF/THD analysis. Labelled educational models, not product design, electrical safety, code compliance, or manufacturer data."
+authors:
+  - name: "Developer Mortada (المطور مرتضى / MURTAZA)"
+version: "1.0.0"
+date-released: "2026-12-29"
+url: "https://murtaza-omr.github.io/lab-power-electronics-drives/"
+repository-code: "https://github.com/Murtaza-omr/lab-power-electronics-drives"
+license: MIT
+keywords:
+  - power electronics
+  - electric drives
+  - DC-DC converter
+  - rectifier
+  - SPWM
+  - DC motor
+  - induction motor
+  - V/f control
+  - thermal design
+  - magnetics
+  - bilingual
+  - education

@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="circuit">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAB 54 — مختبر هندسة إلكترونيات القدرة والمحركات الكهربائية | المطور مرتضى</title>
+<meta name="description" content="Power Electronics & Electric Drives Engineering Lab LAB 54 by Developer Mortada: DC-DC buck/boost/buck-boost CCM-DCM, diode and thyristor rectifiers, SPWM inverter with DFT THD, DC motor chopper drive, induction motor V/f and Kloss torque, semiconductor losses and thermal design, magnetics and flyback energy, strict waveform CSV power analysis. Bilingual Arabic/English, labelled educational models.">
+<style>/* LAB 54 styles + MORTADA ANIMATION SYSTEM v2 (living hero, content always visible) */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#050a18;color:#eaf6ff;line-height:1.65;overflow-x:hidden}
+a{color:#7dd3fc}:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa);z-index:99}
+#mzGlow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.22),transparent 65%);transform:translate(-50%,-50%);z-index:0}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.5;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:14px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;display:inline-flex;align-items:center;min-height:44px;background:#064e3b;color:#fff;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{top:8px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,20,42,.85);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(125,211,252,.35);border-radius:16px;padding:10px 12px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+nav a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 10px;border-radius:8px;display:inline-flex;align-items:center;min-height:44px}section.card{scroll-margin-top:96px}nav a:hover{background:rgba(56,189,248,.16)}
+#langBtn{margin-inline-start:auto}
+.btn{position:relative;overflow:hidden;border:0;cursor:pointer;color:#04121f;font-weight:800;padding:10px 18px;border-radius:12px;background:linear-gradient(120deg,#34d399,#38bdf8,#a78bfa,#34d399);background-size:220% 100%;animation:flow 5s linear infinite;min-height:44px}
+.btn.ghost{background:rgba(56,189,248,.14);color:#bae6fd;border:1px solid rgba(125,211,252,.5)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.4s ease-in-out infinite}
+@keyframes flow{to{background-position:220% 0}}@keyframes shine{0%,55%{left:-50%}90%,100%{left:120%}}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hero{margin-top:16px;border-radius:24px;padding:22px;position:relative;background:linear-gradient(160deg,rgba(10,25,55,.92),rgba(17,12,45,.92));border:1px solid rgba(167,139,250,.45);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.hero::before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;background:conic-gradient(from var(--mz-ang),#10b981,#38bdf8,#a78bfa,#f59e0b,#10b981);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinAng 7s linear infinite;pointer-events:none}
+@keyframes spinAng{to{--mz-ang:360deg}}
+.mz-scene{height:300px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 65%,#3b1d5e,#07122b 70%);border:1px solid rgba(125,211,252,.35)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+.eyebrow{color:#6ee7b7;font-weight:800;letter-spacing:.06em;margin:16px 0 2px}
+h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.2;margin:.1em 0;background:linear-gradient(100deg,#a7f3d0,#7dd3fc,#c4b5fd,#fcd34d,#a7f3d0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite;filter:drop-shadow(0 0 18px rgba(56,189,248,.35))}
+.lead{color:#c7dcf5}.dev{font-weight:800;color:#fde68a}
+.heroLinks{display:flex;gap:10px;flex-wrap:wrap}.heroLinks a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+.card{margin-top:18px;border-radius:20px;padding:20px;background:linear-gradient(165deg,rgba(10,24,52,.88),rgba(13,17,40,.88));backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.28);box-shadow:0 16px 50px rgba(0,0,0,.45);position:relative}
+.card h2{margin-top:0;font-size:1.45rem}.card h2::after{content:"";display:block;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa,#10b981);background-size:220% 100%;animation:flow 6s linear infinite}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border-radius:16px;padding:14px;background:rgba(14,32,66,.85);border:1px solid rgba(110,231,183,.35);position:relative;overflow:hidden;animation:pulseGlow 3.6s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:.6s}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa,#10b981);background-size:220% 100%;animation:flow 5s linear infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.35)}}
+.kpi span{display:block;color:#a5c8ea;font-size:.86rem}.kpi strong{font-size:1.35rem;background:linear-gradient(100deg,#d1fae5,#bae6fd,#ddd6fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;color:#c7dcf5;font-weight:600;font-size:.93rem}.fld.wide{margin-bottom:12px}
+input,select{font-size:16px}input,textarea,select{background:#071633;color:#eaf6ff;border:1px solid rgba(125,211,252,.45);border-radius:10px;padding:10px;font:inherit;min-height:44px;width:100%}
+textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+input,select{font-size:16px}
+.tblwrap{overflow-x:auto;margin-top:14px;border-radius:12px;border:1px solid rgba(125,211,252,.25)}
+table{border-collapse:collapse;width:100%;min-width:520px;background:rgba(7,18,40,.6)}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid rgba(125,211,252,.16);font-size:.94rem}
+th{color:#6ee7b7;background:rgba(10,30,60,.8)}td.num{font-variant-numeric:tabular-nums;font-weight:700;color:#dbeafe}
+.warn{white-space:pre-line;display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(127,29,29,.45);border:1px solid #f87171;color:#fecaca;font-weight:700}
+.warn.show{display:block}
+.note{color:#a5c8ea;font-size:.92rem}.chart{width:100%;height:260px;display:block;margin-top:14px;background:rgba(5,12,30,.55);border:1px solid rgba(125,211,252,.25);border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.log{max-height:150px;overflow:auto;background:rgba(5,12,30,.6);border:1px solid rgba(125,211,252,.25);border-radius:12px;padding:10px 14px;font-size:.9rem;color:#c7dcf5}
+tbody th{background:transparent;color:#eaf6ff;font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin:22px 0 90px;text-align:center;color:#a5c8ea}
+footer a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+/* Sabouna */
+#sabBtn{position:fixed;inset-inline-end:16px;bottom:16px;width:64px;height:64px;border-radius:50%;border:2px solid #fca5a5;cursor:pointer;z-index:90;background:radial-gradient(circle at 35% 30%,#fca5a5,#dc2626 55%,#7f1d1d);box-shadow:0 12px 34px rgba(220,38,38,.5);animation:sabFloat 3s ease-in-out infinite}
+@keyframes sabFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:20px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;left:4px;top:6px;width:7px;height:7px;border-radius:50%;background:#111827}
+#sabPanel{position:fixed;inset-inline-end:16px;bottom:92px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 120px));z-index:91;display:none;flex-direction:column;background:rgba(8,18,40,.97);border:1px solid rgba(252,165,165,.55);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex}
+.sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(90deg,rgba(220,38,38,.35),rgba(56,189,248,.25));font-weight:900}
+#sabClose{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.msg{padding:9px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:rgba(56,189,248,.28)}
+.msg.bot{align-self:flex-start;background:rgba(220,38,38,.22);border:1px solid rgba(252,165,165,.35)}
+#sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#sugg button{background:rgba(56,189,248,.14);color:#bae6fd;border:1px solid rgba(125,211,252,.5);border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.85rem;min-height:44px}
+.sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(125,211,252,.25)}
+.sabPrivacy{padding:0 12px 10px;font-size:.8rem;color:#a5c8ea}
+@media (max-width:640px){.mz-scene{height:150px}.hero{padding:14px;margin-top:10px}h1{font-size:1.55rem}.card{padding:15px}nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:6px 8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{padding:6px 7px;font-size:.86rem;white-space:nowrap;min-height:44px}#langBtn{white-space:nowrap;min-height:44px;padding:8px 12px}html{scroll-padding-top:78px}section.card{scroll-margin-top:78px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#bgCanvas,#mzGlow{display:none}}
+</style></head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow"></div><canvas id="bgCanvas" aria-hidden="true"></canvas>
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<nav data-i18n-aria="navAria" aria-label="أقسام المختبر">
+<a href="#dashboard" data-i18n="navDash">اللوحة</a><a href="#dcdc" data-i18n="nav_dcdc">DC–DC</a><a href="#rect" data-i18n="nav_rect">المقوّمات</a><a href="#spwm" data-i18n="nav_spwm">SPWM</a><a href="#dcmotor" data-i18n="nav_dcmotor">محرك DC</a><a href="#induction" data-i18n="nav_induction">حثّي V/f</a><a href="#thermal" data-i18n="nav_thermal">خسائر وحرارة</a><a href="#magnetics" data-i18n="nav_magnetics">مغناطيسيات</a><a href="#csv" data-i18n="nav_csv">موجة CSV</a><a href="#limits" data-i18n="navLimits">الحدود</a><a href="#export" data-i18n="navExport">تصدير</a>
+<button id="langBtn" class="btn ghost" type="button">English</button>
+</nav>
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" data-i18n-aria="heroAria" aria-label="موجة جيبية ونبضات PWM ومحرك دوّار متحرك"></canvas></div>
+<p class="eyebrow"><span data-i18n="brand">مختبرات مرتضى الهندسية والتقنية</span> · <span data-i18n="lab">المختبر 54</span></p>
+<h1 data-i18n="title">مختبر هندسة إلكترونيات القدرة والمحركات الكهربائية</h1>
+<p class="lead" data-i18n="subtitle"></p>
+<p class="dev" data-i18n="dev">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<div class="heroLinks"><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-i18n="unified">المنصة الموحدة للمختبرات</a><a href="https://murtaza-omr.github.io/" data-i18n="platform">منصة المطور مرتضى</a><button id="resetBtn" class="btn ghost" type="button" data-i18n="resetBtn">إعادة القيم الافتراضية</button></div>
+</header>
+
+<main>
+<section class="card" id="dashboard" aria-labelledby="h_dashboard">
+<h2 id="h_dashboard" data-i18n="dash">لوحة التحكم الحية</h2>
+<p class="note" data-i18n="dashLead"></p>
+<div class="kpis" id="kpis"></div>
+<canvas class="chart" id="chartDash" role="img" aria-describedby="kpis" data-i18n-aria="chartDash" aria-label="مؤشرات نسبية مختارة"></canvas>
+<p class="note" id="dashStatus" role="status"></p>
+<h3 data-i18n="eventLog">سجل أحداث الجلسة</h3>
+<div class="log" id="eventLog" role="log" aria-live="polite"></div>
+</section>
+
+<section class="card" id="dcdc" aria-labelledby="h_dcdc"><h2 id="h_dcdc" data-i18n="title_dcdc"></h2><p class="note" data-i18n="lead_dcdc"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_topo"></span><select id="in_topo"><option value="buck" selected data-i18n="topo_buck"></option><option value="boost" data-i18n="topo_boost"></option><option value="buckboost" data-i18n="topo_bb"></option></select></label>
+<label class="fld"><span data-i18n="f_vin"></span><input id="in_vin" type="number" step="any" value="48"></label>
+<label class="fld"><span data-i18n="f_vout"></span><input id="in_vout" type="number" step="any" value="12"></label>
+<label class="fld"><span data-i18n="f_iout"></span><input id="in_iout" type="number" step="any" value="5"></label>
+<label class="fld"><span data-i18n="f_LuH"></span><input id="in_LuH" type="number" step="any" value="100"></label>
+<label class="fld"><span data-i18n="f_CuF"></span><input id="in_CuF" type="number" step="any" value="470"></label>
+<label class="fld"><span data-i18n="f_fswk"></span><input id="in_fswk" type="number" step="any" value="100"></label>
+<label class="fld"><span data-i18n="f_ploss"></span><input id="in_ploss" type="number" step="any" value="3"></label>
+</div>
+<div class="warn" id="warn_dcdc" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_dcdc" aria-label="جدول نتائج"><table id="tbl_dcdc"><caption class="sr-only" data-i18n="title_dcdc"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_dcdc"></tbody></table></div>
+<canvas class="chart" id="chartDcdc" role="img" aria-describedby="tbl_dcdc" data-i18n-aria="chartDcdc" aria-label="تيار المحث عبر دورة تبديل"></canvas>
+<p class="note" data-i18n="note_dcdc"></p></section>
+
+<section class="card" id="rect" aria-labelledby="h_rect"><h2 id="h_rect" data-i18n="title_rect"></h2><p class="note" data-i18n="lead_rect"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_vsec"></span><input id="in_vsec" type="number" step="any" value="24"></label>
+<label class="fld"><span data-i18n="f_fline"></span><input id="in_fline" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_rload"></span><input id="in_rload" type="number" step="any" value="10"></label>
+<label class="fld"><span data-i18n="f_vll"></span><input id="in_vll" type="number" step="any" value="400"></label>
+<label class="fld"><span data-i18n="f_alpha"></span><input id="in_alpha" type="number" step="any" value="30"></label>
+</div>
+<div class="warn" id="warn_rect" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_rect" aria-label="جدول نتائج"><table id="tbl_rect"><caption class="sr-only" data-i18n="title_rect"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_rect"></tbody></table></div>
+<canvas class="chart" id="chartRect" role="img" aria-describedby="tbl_rect" data-i18n-aria="chartRect" aria-label="جهد المقوم المتحكم به مقابل زاوية الإشعال"></canvas>
+<p class="note" data-i18n="note_rect"></p></section>
+
+<section class="card" id="spwm" aria-labelledby="h_spwm"><h2 id="h_spwm" data-i18n="title_spwm"></h2><p class="note" data-i18n="lead_spwm"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_vdc"></span><input id="in_vdc" type="number" step="any" value="400"></label>
+<label class="fld"><span data-i18n="f_ma"></span><input id="in_ma" type="number" step="any" value="0.8"></label>
+<label class="fld"><span data-i18n="f_f1"></span><input id="in_f1" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_fc"></span><input id="in_fc" type="number" step="any" value="5000"></label>
+<label class="fld"><span data-i18n="f_td"></span><input id="in_td" type="number" step="any" value="1"></label>
+</div>
+<div class="warn" id="warn_spwm" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_spwm" aria-label="جدول نتائج"><table id="tbl_spwm"><caption class="sr-only" data-i18n="title_spwm"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_spwm"></tbody></table></div>
+<canvas class="chart" id="chartSpwm" role="img" aria-describedby="tbl_spwm" data-i18n-aria="chartSpwm" aria-label="موجة SPWM وطيف التوافقيات"></canvas>
+<p class="note" data-i18n="note_spwm"></p></section>
+
+<section class="card" id="dcmotor" aria-labelledby="h_dcmotor"><h2 id="h_dcmotor" data-i18n="title_dcmotor"></h2><p class="note" data-i18n="lead_dcmotor"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_vbus"></span><input id="in_vbus" type="number" step="any" value="300"></label>
+<label class="fld"><span data-i18n="f_duty"></span><input id="in_duty" type="number" step="any" value="0.8"></label>
+<label class="fld"><span data-i18n="f_ra"></span><input id="in_ra" type="number" step="any" value="0.5"></label>
+<label class="fld"><span data-i18n="f_ke"></span><input id="in_ke" type="number" step="any" value="1.2"></label>
+<label class="fld"><span data-i18n="f_tload"></span><input id="in_tload" type="number" step="any" value="40"></label>
+<label class="fld"><span data-i18n="f_bfric"></span><input id="in_bfric" type="number" step="any" value="0.05"></label>
+</div>
+<div class="warn" id="warn_dcmotor" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_dcmotor" aria-label="جدول نتائج"><table id="tbl_dcmotor"><caption class="sr-only" data-i18n="title_dcmotor"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_dcmotor"></tbody></table></div>
+<canvas class="chart" id="chartDcmotor" role="img" aria-describedby="tbl_dcmotor" data-i18n-aria="chartDcmotor" aria-label="خط السرعة والعزم لمحرك التيار المستمر"></canvas>
+<p class="note" data-i18n="note_dcmotor"></p></section>
+
+<section class="card" id="induction" aria-labelledby="h_induction"><h2 id="h_induction" data-i18n="title_induction"></h2><p class="note" data-i18n="lead_induction"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_prated"></span><input id="in_prated" type="number" step="any" value="15"></label>
+<label class="fld"><span data-i18n="f_poles"></span><input id="in_poles" type="number" step="2" value="4"></label>
+<label class="fld"><span data-i18n="f_frated"></span><input id="in_frated" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_vllm"></span><input id="in_vllm" type="number" step="any" value="400"></label>
+<label class="fld"><span data-i18n="f_slip"></span><input id="in_slip" type="number" step="any" value="3"></label>
+<label class="fld"><span data-i18n="f_effm"></span><input id="in_effm" type="number" step="any" value="90"></label>
+<label class="fld"><span data-i18n="f_pfm"></span><input id="in_pfm" type="number" step="any" value="0.85"></label>
+<label class="fld"><span data-i18n="f_sb"></span><input id="in_sb" type="number" step="any" value="18"></label>
+<label class="fld"><span data-i18n="f_fop"></span><input id="in_fop" type="number" step="any" value="40"></label>
+</div>
+<div class="warn" id="warn_induction" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_induction" aria-label="جدول نتائج"><table id="tbl_induction"><caption class="sr-only" data-i18n="title_induction"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_induction"></tbody></table></div>
+<canvas class="chart" id="chartInduction" role="img" aria-describedby="tbl_induction" data-i18n-aria="chartInduction" aria-label="منحنى عزم كلوس مقابل الانزلاق"></canvas>
+<p class="note" data-i18n="note_induction"></p></section>
+
+<section class="card" id="thermal" aria-labelledby="h_thermal"><h2 id="h_thermal" data-i18n="title_thermal"></h2><p class="note" data-i18n="lead_thermal"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_von"></span><input id="in_von" type="number" step="any" value="1.7"></label>
+<label class="fld"><span data-i18n="f_iavg"></span><input id="in_iavg" type="number" step="any" value="12"></label>
+<label class="fld"><span data-i18n="f_eon"></span><input id="in_eon" type="number" step="any" value="1.2"></label>
+<label class="fld"><span data-i18n="f_eoff"></span><input id="in_eoff" type="number" step="any" value="1.8"></label>
+<label class="fld"><span data-i18n="f_fswt"></span><input id="in_fswt" type="number" step="any" value="8"></label>
+<label class="fld"><span data-i18n="f_vf"></span><input id="in_vf" type="number" step="any" value="1.1"></label>
+<label class="fld"><span data-i18n="f_ifavg"></span><input id="in_ifavg" type="number" step="any" value="6"></label>
+<label class="fld"><span data-i18n="f_err"></span><input id="in_err" type="number" step="any" value="0.8"></label>
+<label class="fld"><span data-i18n="f_tamb"></span><input id="in_tamb" type="number" step="any" value="40"></label>
+<label class="fld"><span data-i18n="f_rjc"></span><input id="in_rjc" type="number" step="any" value="0.5"></label>
+<label class="fld"><span data-i18n="f_rcs"></span><input id="in_rcs" type="number" step="any" value="0.2"></label>
+<label class="fld"><span data-i18n="f_rsa"></span><input id="in_rsa" type="number" step="any" value="1.0"></label>
+<label class="fld"><span data-i18n="f_tjmax"></span><input id="in_tjmax" type="number" step="any" value="150"></label>
+<label class="fld"><span data-i18n="f_tjtgt"></span><input id="in_tjtgt" type="number" step="any" value="125"></label>
+</div>
+<div class="warn" id="warn_thermal" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_thermal" aria-label="جدول نتائج"><table id="tbl_thermal"><caption class="sr-only" data-i18n="title_thermal"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_thermal"></tbody></table></div>
+<canvas class="chart" id="chartThermal" role="img" aria-describedby="tbl_thermal" data-i18n-aria="chartThermal" aria-label="تفصيل خسائر أشباه الموصلات"></canvas>
+<p class="note" data-i18n="note_thermal"></p></section>
+
+<section class="card" id="magnetics" aria-labelledby="h_magnetics"><h2 id="h_magnetics" data-i18n="title_magnetics"></h2><p class="note" data-i18n="lead_magnetics"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_lmag"></span><input id="in_lmag" type="number" step="any" value="100"></label>
+<label class="fld"><span data-i18n="f_ipeak"></span><input id="in_ipeak" type="number" step="any" value="8"></label>
+<label class="fld"><span data-i18n="f_al"></span><input id="in_al" type="number" step="any" value="250"></label>
+<label class="fld"><span data-i18n="f_ae"></span><input id="in_ae" type="number" step="any" value="200"></label>
+<label class="fld"><span data-i18n="f_bsat"></span><input id="in_bsat" type="number" step="any" value="0.35"></label>
+<label class="fld"><span data-i18n="f_bdes"></span><input id="in_bdes" type="number" step="any" value="0.25"></label>
+<label class="fld"><span data-i18n="f_ffly"></span><input id="in_ffly" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_rdc"></span><input id="in_rdc" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_irms"></span><input id="in_irms" type="number" step="any" value="6"></label>
+</div>
+<div class="warn" id="warn_magnetics" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_magnetics" aria-label="جدول نتائج"><table id="tbl_magnetics"><caption class="sr-only" data-i18n="title_magnetics"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_magnetics"></tbody></table></div>
+<canvas class="chart" id="chartMagnetics" role="img" aria-describedby="tbl_magnetics" data-i18n-aria="chartMagnetics" aria-label="كثافة الفيض مقابل التيار"></canvas>
+<p class="note" data-i18n="note_magnetics"></p></section>
+
+<section class="card" id="csv" aria-labelledby="h_csv"><h2 id="h_csv" data-i18n="title_csv"></h2><p class="note" data-i18n="lead_csv"></p>
+<label class="fld wide"><span data-i18n="f_csvText"></span><textarea id="in_csv" spellcheck="false" maxlength="2097152"></textarea></label>
+<label class="fld wide"><span data-i18n="f_csvFile"></span><input id="in_csvFile" type="file" accept=".csv,text/csv"></label>
+<p class="note" id="csvFileName"></p>
+<div class="grid">
+<label class="fld"><span data-i18n="f_f1csv"></span><input id="in_f1csv" type="number" step="any" value="50"></label>
+<label class="fld"><span data-i18n="f_hmax"></span><input id="in_hmax" type="number" step="1" value="25"></label>
+</div>
+<div class="row"><button class="btn" id="csvBtn" type="button" data-i18n="csvAnalyse"></button><button class="btn ghost" id="csvSample" type="button" data-i18n="csvSample"></button><button class="btn ghost" id="csvClear" type="button" data-i18n="csvClear"></button></div>
+<div class="warn" id="warn_csv" role="alert"></div>
+<div class="tblwrap" tabindex="0" role="region" data-i18n-aria="title_csv" aria-label="جدول نتائج"><table id="tbl_csv"><caption class="sr-only" data-i18n="title_csv"></caption><thead><tr><th scope="col" data-i18n="th_qty"></th><th scope="col" data-i18n="th_val"></th></tr></thead><tbody id="out_csv"></tbody></table></div>
+<canvas class="chart" id="chartCsv" role="img" aria-describedby="tbl_csv" data-i18n-aria="chartCsv" aria-label="موجتا الجهد والتيار من CSV"></canvas>
+<p class="note" data-i18n="note_csv"></p></section>
+
+<section class="card" id="limits" aria-labelledby="h_limits"><h2 id="h_limits" data-i18n="limits"></h2><p data-i18n="limitsBody"></p>
+<p class="note" data-i18n="refsBody"></p></section>
+
+<section class="card" id="export" aria-labelledby="h_export"><h2 id="h_export" data-i18n="export"></h2><p class="note" data-i18n="exportLead"></p>
+<div class="row"><button class="btn" id="dlCsv" type="button" data-i18n="dlCsv"></button><button class="btn ghost" id="dlJson" type="button" data-i18n="dlJson"></button></div></section>
+
+</main>
+<footer>
+<p><strong data-i18n="contact">التواصل</strong>: Instagram <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p data-i18n="dev">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<p class="note" data-i18n="footerNote"></p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-label="فتح صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-labelledby="sabTitle">
+<div class="sabHead"><span id="sabTitle" data-i18n="sabTitle">صابونة AI</span><button id="sabClose" type="button" data-i18n-aria="sabClose" aria-label="إغلاق صابونة">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sugg"></div>
+<div class="sabForm"><input id="chatInput" dir="auto" data-i18n-ph="sabPlaceholder" data-i18n-aria="chatAria" aria-label="سؤال لصابونة AI" placeholder="اسأل…"><button class="btn" id="chatSend" type="button" data-i18n="sabSend">إرسال</button></div>
+<p class="sabPrivacy" data-i18n="sabPrivacy"></p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let LANG=(new URLSearchParams(location.search).get("lang")==="en")?"en":"ar";
+const T=(ar,en)=>LANG==="ar"?ar:en;
+const I18N={
+skip:["تخطَّ إلى لوحة التحكم","Skip to dashboard"],navAria:["أقسام المختبر","Lab sections"],
+navDash:["اللوحة","Dashboard"],nav_dcdc:["DC–DC","DC–DC"],nav_rect:["المقوّمات","Rectifiers"],nav_spwm:["SPWM","SPWM"],nav_dcmotor:["محرك DC","DC motor"],nav_induction:["حثّي V/f","Induction V/f"],nav_thermal:["خسائر وحرارة","Losses & thermal"],nav_magnetics:["مغناطيسيات","Magnetics"],nav_csv:["موجة CSV","Waveform CSV"],navLimits:["الحدود","Limits"],navExport:["تصدير","Export"],
+langBtn:["English","العربية"],heroAria:["موجة جيبية ونبضات PWM ومحرك دوّار متحرك","Animated sine wave, PWM pulses and rotating motor"],
+brand:["مختبرات مرتضى الهندسية والتقنية · MURTAZA ENGINEERING & TECHNOLOGY LABS","MURTAZA ENGINEERING & TECHNOLOGY LABS"],lab:["المختبر 54","LAB 54"],
+title:["مختبر هندسة إلكترونيات القدرة والمحركات الكهربائية","Power Electronics & Electric Drives Engineering Lab"],
+subtitle:["مختبر جامعي تفاعلي: محولات DC–DC بحد CCM/DCM، مقوّمات دايود وثايرستور، عاكس SPWM بتحليل DFT وTHD، قيادة محرك DC بمقطّع، محرك حثّي V/f وعزم Kloss، خسائر أشباه الموصلات والحرارة، مغناطيسيات وطاقة Flyback، وتحليل قدرة موجة CSV صارم — لوحة حية بـ18 مؤشراً وصابونة AI. نماذج تعليمية مبسّطة موسومة، ليست تصميم منتج ولا سلامة كهربائية ولا بيانات مصنّع.","An interactive university lab: DC–DC converters with CCM/DCM boundary, diode and thyristor rectifiers, SPWM inverter with DFT THD, DC-motor chopper drive, induction-motor V/f with Kloss torque, semiconductor losses and thermal design, magnetics and flyback energy, and strict waveform-CSV power analysis — live 18-indicator dashboard and Sabouna AI. Labelled simplified educational models, not product design, electrical safety, or manufacturer data."],
+dev:["المطور مرتضى / Developer Mortada · Developer: MURTAZA","المطور مرتضى / Developer Mortada · Developer: MURTAZA"],
+unified:["المنصة الموحدة للمختبرات","Unified labs platform"],platform:["منصة المطور مرتضى","Mortada Platform"],resetBtn:["إعادة القيم الافتراضية","Reset defaults"],
+dash:["لوحة التحكم الحية","Live dashboard"],
+dashLead:["18 مؤشراً محسوباً حياً من مدخلاتك في الأقسام الثمانية. القيم الافتراضية أمثلة تعليمية قابلة للتحرير، ليست بيانات مصنّع ولا قياسات. مؤشرا PF وTHD-I يأتيان افتراضياً من عيّنة موجة اصطناعية موسومة. أي قسم غير صالح يمسح مؤشراته ويظهر تحذيراً بدل قيم قديمة.","18 indicators computed live from your inputs across the eight sections. Defaults are editable educational examples, not manufacturer data or measurements. PF and THD-I come by default from a labelled synthetic waveform sample. An invalid section clears its indicators and shows a warning instead of stale values."],
+eventLog:["سجل أحداث الجلسة","Session event log"],th_qty:["الكمية","Quantity"],th_val:["القيمة","Value"],
+chartDash:["مؤشرات نسبية مختارة (٪)","Selected ratio indicators (%)"],
+title_dcdc:["1 · محولات DC–DC: Buck / Boost / Buck-Boost","1 · DC–DC converters: buck / boost / buck-boost"],
+lead_dcdc:["دورة تشغيل CCM مثالية، تموّج تيار المحث، حد CCM/DCM الحرج، تموّج جهد المكثف التقريبي الموسوم، وإجهادات المفتاح والدايود. الكفاءة من خسائر تدخلها أنت (موسومة).","Ideal CCM duty cycle, inductor-current ripple, CCM/DCM critical boundary, labelled approximate capacitor voltage ripple, and switch/diode stresses. Efficiency uses losses you enter (labelled)."],
+f_topo:["الطوبولوجيا","Topology"],topo_buck:["Buck (خافض)","Buck (step-down)"],topo_boost:["Boost (رافع)","Boost (step-up)"],topo_bb:["Buck-Boost (مقدار، عاكس قطبية)","Buck-boost (magnitude, inverting)"],
+f_vin:["جهد الدخل Vin (V)","Input voltage Vin (V)"],f_vout:["جهد الخرج المطلوب |Vout| (V)","Desired output |Vout| (V)"],f_iout:["تيار الخرج Iout (A)","Output current Iout (A)"],
+f_LuH:["المحاثة L (µH)","Inductance L (µH)"],f_CuF:["السعة C (µF)","Capacitance C (µF)"],f_fswk:["تردد التبديل (kHz)","Switching frequency (kHz)"],f_ploss:["الخسائر الكلية المفترضة (W) — موسومة","Assumed total losses (W) — labelled"],
+note_dcdc:["المعادلات: Buck ‏D=Vout/Vin، Boost ‏D=1−Vin/Vout، Buck-Boost ‏D=Vout/(Vin+Vout) (مقدار؛ الخرج سالب القطبية فعلياً). ΔiL من توازن فولت-ثانية. Lcrit عند حد CCM/DCM لحمل مقاوم R=Vout/Iout. تموّج المكثف تقريبي يهمل ESR. إجهادات مثالية بلا تجاوزات تبديل (overshoot) — ليست اختيار مكوّنات ولا تصميماً آمناً.","Equations: buck D=Vout/Vin, boost D=1−Vin/Vout, buck-boost D=Vout/(Vin+Vout) (magnitude; actual output is inverting). ΔiL from volt-second balance. Lcrit is the CCM/DCM boundary for resistive load R=Vout/Iout. Capacitor ripple is approximate and ignores ESR. Stresses are ideal with no switching overshoot — not component selection or safe design."],
+chartDcdc:["تيار المحث عبر دورة تبديل واحدة","Inductor current over one switching period"],
+title_rect:["2 · المقوّمات: دايود وثايرستور","2 · Rectifiers: diode and thyristor"],
+lead_rect:["جسر أحادي الطور، جسر ثلاثي الطور Vdc=1.35·VLL، وجسر ثايرستور متحكم به مقابل زاوية الإشعال α بافتراض توصيل مستمر موسوم.","Single-phase bridge, three-phase bridge Vdc=1.35·VLL, and controlled thyristor bridge versus firing angle α under labelled continuous conduction."],
+f_vsec:["جهد ثانوي المحول أحادي الطور (V RMS)","Single-phase secondary voltage (V RMS)"],f_fline:["تردد الشبكة (Hz)","Line frequency (Hz)"],f_rload:["حمل DC أحادي الطور R (Ω)","Single-phase DC load R (Ω)"],
+f_vll:["جهد خط ثلاثي الطور VLL (V RMS)","Three-phase line voltage VLL (V RMS)"],f_alpha:["زاوية إشعال الثايرستور α (°)","Thyristor firing angle α (°)"],
+note_rect:["أحادي الطور (حمل مقاوم، بلا مكثف تنعيم): Vdc=2√2/π·Vrms≈0.900·Vrms، عامل التموّج≈0.483، PIV=√2·Vrms. ثلاثي الطور: Vdc=3√2/π·VLL≈1.350·VLL. الثايرستور: Vdc=Vdc0·cosα بتوصيل مستمر وتيار DC أملس مفترض (موسوم)؛ PF التقريبي≈0.955·cosα يهمل التداخل (overlap) ومحاثة المصدر. مكثف تنعيم يغيّر كل شيء — غير منمذج.","Single-phase (resistive load, no smoothing capacitor): Vdc=2√2/π·Vrms≈0.900·Vrms, ripple factor≈0.483, PIV=√2·Vrms. Three-phase: Vdc=3√2/π·VLL≈1.350·VLL. Thyristor: Vdc=Vdc0·cosα assuming continuous conduction and smooth DC current (labelled); approx. PF≈0.955·cosα ignores overlap and source inductance. A smoothing capacitor changes everything — not modelled."],
+chartRect:["جهد المقوّم المتحكم به مقابل زاوية الإشعال","Controlled rectifier voltage versus firing angle"],
+title_spwm:["3 · عاكس SPWM وتحليل DFT","3 · SPWM inverter and DFT analysis"],
+lead_spwm:["موجة PWM ثنائية القطبية مولّدة عددياً من مقارنة جيبية-مثلثية، وأساس وتوافقيات بـDFT من العيّنات نفسها حتى التوافقية 200، وTHD كلي غير مرشّح من RMS موسوم.","Numerically generated bipolar PWM from sine–triangle comparison, with fundamental and harmonics by DFT of the sampled waveform up to harmonic 200, and labelled total unfiltered THD from RMS."],
+f_vdc:["جهد ناقل DC ‏Vdc (V)","DC bus voltage Vdc (V)"],f_ma:["معامل التضمين ma","Modulation index ma"],f_f1:["التردد الأساسي f1 (Hz)","Fundamental frequency f1 (Hz)"],
+f_fc:["تردد الحامل fc (Hz)","Carrier frequency fc (Hz)"],f_td:["زمن ميت td (µs)","Dead time td (µs)"],
+note_spwm:["في المجال الخطي (ma≤1): ذروة طور الأساسي≈ma·Vdc/2 لعاكس ثلاثي الطور، وLL RMS=√3×طور RMS. فوق التضمين (ma>1) تحذير: الصيغة الخطية باطلة والأساسي المعروض من DFT العددي. الموجة جهد طور مقابل نقطة منتصف DC ‏(±Vdc/2). THD الكلي من RMS الكلي وأساسي DFT، وTHD النطاق حتى التوافقية 200 — كلاهما غير مرشّح وكبير بطبيعته ولا يقارن بـTHD مرشّح. خطأ الزمن الميت التقريبي |ΔV|≈Vdc·td·fc موسوم ويعتمد على قطبية التيار، وهو غير مطبّق على موجة DFT نفسها. قيم THD لجهد ساق الطور غير المرشّح.","In the linear range (ma≤1): fundamental phase peak≈ma·Vdc/2 for a three-phase inverter, LL RMS=√3×phase RMS. Overmodulation (ma>1) warns: the linear formula is invalid and the shown fundamental comes from numeric DFT. The waveform is phase-leg voltage vs DC midpoint (±Vdc/2). Total THD comes from total RMS and the DFT fundamental; band THD goes to harmonic 200 — both unfiltered, inherently large, not comparable with filtered THD. Approx. dead-time error |ΔV|≈Vdc·td·fc is labelled, current-polarity dependent, and is NOT applied to the DFT waveform itself. THD values are for the unfiltered phase-leg voltage."],
+chartSpwm:["موجة SPWM لدورة واحدة وطيف التوافقيات","One-cycle SPWM waveform and harmonic spectrum"],
+title_dcmotor:["4 · قيادة محرك DC بمقطّع (Chopper)","4 · DC motor chopper drive"],
+lead_dcmotor:["معادلة عضو الإنتاج، قوة دافعة عكسية، خط سرعة-عزم، جهد مقطّع متوسط، تيار بدء وكفاءة — بمحرك مغناطيس دائم/إثارة منفصلة مبسط.","Armature equation, back-EMF, speed–torque line, chopper average voltage, starting current and efficiency — simplified PM/separately-excited machine."],
+f_vbus:["جهد الناقل (V)","Bus voltage (V)"],f_duty:["دورة تشغيل المقطّع D (0–1)","Chopper duty D (0–1)"],f_ra:["مقاومة عضو الإنتاج Ra (Ω)","Armature resistance Ra (Ω)"],
+f_ke:["ثابت القوة الدافعة ke (V·s/rad) = kt","Back-EMF constant ke (V·s/rad) = kt"],f_tload:["عزم الحمل (N·m)","Load torque (N·m)"],f_bfric:["احتكاك لزج B (N·m·s/rad)","Viscous friction B (N·m·s/rad)"],
+note_dcmotor:["Va=D·Vbus (متوسط، تيار مستمر مفترض)، Va=ke·ω+Ra·Ia، Te=kt·Ia مع kt=ke بوحدات SI. تيار البدء=Va/Ra عند ω=0 بلا تحديد تيار — قيمة تعليمية خطرة فعلياً، لا تشغّل محركاً حقيقياً هكذا. تهمل محاثة عضو الإنتاج ورد فعل عضو الإنتاج وتشبع الحديد.","Va=D·Vbus (average, continuous current assumed), Va=ke·ω+Ra·Ia, Te=kt·Ia with kt=ke in SI. Starting current=Va/Ra at ω=0 with no current limit — an educational value that would be dangerous in reality; never start a real motor this way. Armature inductance, armature reaction and iron saturation are neglected."],
+chartDcmotor:["خط السرعة مقابل العزم","Speed versus torque line"],
+title_induction:["5 · محرك حثّي: قيادة V/f وعزم Kloss","5 · Induction motor: V/f drive and Kloss torque"],
+lead_induction:["سرعة تزامنية وانزلاق وعزم مقنّن ومنحنى Kloss التقريبي الموسوم ونسبة V/f وتيار خط من كفاءة وPF تدخلهما.","Synchronous speed, slip, rated torque, labelled approximate Kloss torque curve, V/f ratio, and line current from efficiency and PF you enter."],
+f_prated:["قدرة خرج مقنّنة (kW)","Rated output power (kW)"],f_poles:["عدد الأقطاب (زوجي)","Poles (even)"],f_frated:["تردد مقنّن (Hz)","Rated frequency (Hz)"],
+f_vllm:["جهد خط مقنّن (V)","Rated line voltage (V)"],f_slip:["انزلاق مقنّن (٪)","Rated slip (%)"],f_effm:["كفاءة مقنّنة (٪)","Rated efficiency (%)"],
+f_pfm:["معامل قدرة مقنّن","Rated power factor"],f_sb:["انزلاق الانهيار sb (٪)","Breakdown slip sb (%)"],f_fop:["تردد تشغيل V/f ‏(Hz)","V/f operating frequency (Hz)"],
+note_induction:["ns=120f/P، ‏Trated=Pout/ωm. Kloss: ‏T=2Tmax/(s/sb+sb/s) تقريب موسوم يهمل مقاومة العضو الثابت وتغيّر المعاملات مع الانزلاق والحرارة؛ Tmax مستنتج من نقطة مقنّنة مفترضة على المنحنى. تحت التردد الأساسي V∝f لفيض ثابت تقريباً؛ فوقه الجهد مسقوف (إضعاف مجال) والعزم المتاح ينخفض تقريباً ∝1/f — موسوم.","ns=120f/P, Trated=Pout/ωm. Kloss T=2Tmax/(s/sb+sb/s) is a labelled approximation neglecting stator resistance and parameter variation with slip/temperature; Tmax is inferred assuming the rated point lies on the curve. Below base frequency V∝f for roughly constant flux; above it voltage is capped (field weakening) and available torque falls roughly ∝1/f — labelled."],
+chartInduction:["منحنى عزم Kloss مقابل الانزلاق","Kloss torque versus slip curve"],
+title_thermal:["6 · خسائر أشباه الموصلات والتصميم الحراري","6 · Semiconductor losses and thermal design"],
+lead_thermal:["خسائر توصيل وتبديل (Eon/Eoff·fsw)، حرارة وصلة بسلسلة Rth، وحجم مبدّد حراري مطلوب وهامش تخفيض.","Conduction and switching losses (Eon/Eoff·fsw), junction temperature via Rth chain, required heatsink, and derating margin."],
+f_von:["جهد توصيل المفتاح Von (V)","Switch on-voltage Von (V)"],f_iavg:["تيار مفتاح متوسط (A)","Switch average current (A)"],
+f_eon:["طاقة فتح Eon (mJ)","Turn-on energy Eon (mJ)"],f_eoff:["طاقة غلق Eoff (mJ)","Turn-off energy Eoff (mJ)"],f_fswt:["تردد تبديل (kHz)","Switching frequency (kHz)"],
+f_vf:["جهد دايود Vf (V)","Diode voltage Vf (V)"],f_ifavg:["تيار دايود متوسط (A)","Diode average current (A)"],f_err:["طاقة استرداد عكسي Err (mJ)","Reverse-recovery energy Err (mJ)"],
+f_tamb:["حرارة محيط (°C)","Ambient temperature (°C)"],f_rjc:["Rth وصلة-علبة (K/W)","Rth junction-case (K/W)"],f_rcs:["Rth علبة-مبدّد (K/W)","Rth case-heatsink (K/W)"],
+f_rsa:["Rth مبدّد-محيط (K/W)","Rth heatsink-ambient (K/W)"],f_tjmax:["Tj قصوى (°C)","Max Tj (°C)"],f_tjtgt:["Tj هدف للتصميم (°C)","Design target Tj (°C)"],
+note_thermal:["Pcond≈Von·Iavg تقريب موسوم (يهمل شكل الموجة واعتماد الحرارة)، Psw=(Eon+Eoff)·fsw بطاقات عند ظروف اختبار مفترضة من مدخلاتك. Tj وسلسلة Rth والمبدّد المطلوب للمفتاح فقط؛ الدايود يفترض مبدّداً منفصلاً غير منمذج هنا. Tj=Tamb+Pdevice·(Rjc+Rcs+Rsa) حالة مستقرة فقط، بلا عابرات حرارية ولا اقتران بين أجهزة على مبدّد واحد — ليست تصميماً حرارياً معتمداً.","Pcond≈Von·Iavg is a labelled approximation (waveform shape and temperature dependence neglected), Psw=(Eon+Eoff)·fsw with energies at your assumed test conditions. Tj, the Rth chain and required heatsink are switch-only; the diode assumes a separate heatsink not modelled here. Tj=Tamb+Pdevice·(Rjc+Rcs+Rsa) is steady-state only, no thermal transients or coupling between devices on one heatsink — not certified thermal design."],
+chartThermal:["تفصيل الخسائر بالواط","Loss breakdown in watts"],
+title_magnetics:["7 · المغناطيسيات: محث وFlyback","7 · Magnetics: inductor and flyback"],
+lead_magnetics:["طاقة محث، لفات من AL، كثافة فيض وهامش تشبع، لفات دنيا من Ae/Bmax، طاقة Flyback لكل دورة وقدرة، وخسارة نحاس تقريبية موسومة.","Inductor energy, turns from AL, flux density and saturation margin, minimum turns from Ae/Bmax, flyback energy per cycle and power, labelled approximate copper loss."],
+f_lmag:["المحاثة L (µH)","Inductance L (µH)"],f_ipeak:["تيار ذروة (A)","Peak current (A)"],f_al:["AL القلب (nH/لفة²)","Core AL (nH/turn²)"],
+f_ae:["مساحة قلب فعّالة Ae (mm²)","Effective core area Ae (mm²)"],f_bsat:["Bsat تقريبية (T)","Approx. Bsat (T)"],f_bdes:["Bmax تصميمية (T)","Design Bmax (T)"],
+f_ffly:["تردد Flyback ‏(kHz)","Flyback frequency (kHz)"],f_rdc:["مقاومة لف DC ‏(mΩ)","Winding DC resistance (mΩ)"],f_irms:["تيار لف RMS ‏(A)","Winding RMS current (A)"],
+note_magnetics:["E=½LI²، ‏N=√(L/AL)، ‏B=LI/(N·Ae) بافتراض فيض منتظم وAL ثابت (يهمل التشبع التدريجي والفجوات وتسرب الفيض — موسوم). قدرة Flyback=E·f بافتراض نقل طاقة كامل كل دورة (DCM مثالي). لفات AL قد تكون كسرية حسابياً — عملياً تُقرّب لأعلى عدد صحيح وتتغير L/B قليلاً. خسارة النحاس=I²Rdc تقريبية تهمل الجلد والقرب (skin/proximity) عند التردد العالي.","E=½LI², N=√(L/AL), B=LI/(N·Ae) assuming uniform flux and constant AL (gradual saturation, gaps and leakage neglected — labelled). Flyback power=E·f assumes full energy transfer each cycle (ideal DCM). Turns from AL may be fractional mathematically — in practice round up to a whole turn, slightly changing L/B. Copper loss=I²Rdc is approximate, neglecting skin/proximity effects at high frequency."],
+chartMagnetics:["كثافة الفيض مقابل التيار وحد التشبع","Flux density versus current with saturation limit"],
+title_csv:["8 · تحليل موجة CSV صارم: قدرة وPF وTHD","8 · Strict waveform CSV: power, PF and THD"],
+lead_csv:["أعمدة بالضبط ‏time_s,voltage_v,current_a — RMS وقدرة متوسطة شبه منحرفة وPF وعامل قمة وأساس وتوافقيات بـDFT عند f1 تدخله. العيّنة المدمجة اصطناعية موسومة.","Exact columns time_s,voltage_v,current_a — RMS, trapezoidal average power, PF, crest factor, and DFT fundamental/harmonics at your f1. The built-in sample is labelled synthetic."],
+f_csvText:["نص CSV (time_s,voltage_v,current_a)","CSV text (time_s,voltage_v,current_a)"],
+f_csvFile:["أو ارفع ملف CSV (حتى 2MB)","Or upload a CSV file (up to 2MB)"],
+f_f1csv:["تردد أساسي للتحليل f1 (Hz)","Analysis fundamental f1 (Hz)"],f_hmax:["أقصى توافقية THD (2–50)","Max THD harmonic (2–50)"],
+csvAnalyse:["حلّل CSV","Analyse CSV"],csvSample:["عيّنة اصطناعية موسومة","Labelled synthetic sample"],csvClear:["مسح","Clear"],
+note_csv:["صارم: ترويسة بالضبط، 16–20000 صف، زمن متزايد قطعاً، أرقام منتهية فقط بصيغة عشرية، بلا تطبيع أو حذف صامت، وأخطاء بأرقام الأسطر. THD تقريبي حتى التوافقية المختارة من ارتباط DFT شبه منحرف؛ مدة ليست دورات كاملة تسبب تسرباً طيفياً (تحذير يظهر). تعديل النص يلغي النتائج حتى إعادة التحليل.","Strict: exact header, 16–20000 rows, strictly increasing time, finite decimal numbers only, no silent normalisation or dropping, line-numbered errors. THD is approximate up to the chosen harmonic from trapezoidal DFT correlation; a duration that is not whole cycles causes spectral leakage (warning shown). Editing the text invalidates results until re-analysis."],
+chartCsv:["موجتا الجهد والتيار (مقياس كل منهما لقمته)","Voltage and current waveforms (each scaled to its peak)"],
+limits:["حدود النموذج والمراجع","Model limits & references"],
+limitsBody:["تعليمي فقط: ليس تصميم منتج ولا تصنيعاً ولا سلامة كهربائية ولا امتثال أكواد ولا بيانات مصنّع ولا اختيار مكوّنات. كل النماذج مبسّطة وموسومة: مفاتيح مثالية بلا تجاوزات، توصيل مستمر مفترض حيث ذُكر، Kloss تقريبي، خسائر من مدخلاتك، وحالة حرارية مستقرة. العمل على دوائر قدرة حقيقية خطير ويتطلب مهندساً مؤهلاً ومعدات حماية ومعايير معتمدة — هذا المختبر لا يغني عن أيٍّ منها. التفاصيل في docs/MODEL_NOTES.md.","Educational only: not product design, manufacturing, electrical safety, code compliance, manufacturer data, or component selection. All models are simplified and labelled: ideal switches with no overshoot, assumed continuous conduction where stated, approximate Kloss, losses from your inputs, steady-state thermal. Real power circuits are dangerous and require a qualified engineer, protective equipment and approved standards — this lab substitutes for none of them. Details in docs/MODEL_NOTES.md."],
+refsBody:["المراجع: Mohan/Undeland/Robbins ‏Power Electronics؛ Erickson & Maksimovic ‏Fundamentals of Power Electronics؛ Hughes ‏Electric Motors and Drives؛ Chapman ‏Electric Machinery Fundamentals. القائمة الكاملة في docs/REFERENCES.md بالمستودع.","References: Mohan/Undeland/Robbins, Power Electronics; Erickson & Maksimovic, Fundamentals of Power Electronics; Hughes, Electric Motors and Drives; Chapman, Electric Machinery Fundamentals. Full list in docs/REFERENCES.md in the repository."],
+export:["تصدير النتائج","Export results"],
+exportLead:["CSV وJSON بمدخلات ونتائج ووحدات ووسوم مصدر (مدخلاتك/عيّنة اصطناعية موسومة/نموذج مبسط موسوم)، وخلايا مهربة من حقن الصيغ، وبلا قيم لا نهائية.","CSV and JSON with inputs, results, units and source labels (your inputs / labelled synthetic sample / labelled simplified model), formula-injection-safe cells, and no infinite values."],
+dlCsv:["تنزيل CSV","Download CSV"],dlJson:["تنزيل JSON","Download JSON"],
+contact:["التواصل","Contact"],
+footerNote:["MURTAZA ENGINEERING & TECHNOLOGY LABS · LAB 54 · نماذج تعليمية موسومة — ليست تصميم منتج ولا سلامة كهربائية ولا بيانات مصنّع.","MURTAZA ENGINEERING & TECHNOLOGY LABS · LAB 54 · Labelled educational models — not product design, electrical safety, or manufacturer data."],
+sabTitle:["صابونة AI","Sabouna AI"],sabPlaceholder:["اسأل عن Buck أو SPWM أو محرك… أو سؤالاً عاماً","Ask about buck, SPWM, motors… or a general question"],
+sabSend:["إرسال","Send"],sabClose:["إغلاق صابونة","Close Sabouna"],sabOpen:["فتح صابونة AI","Open Sabouna AI"],
+sabPrivacy:["أسئلة المختبر المعروفة (محولات، مقوّمات، SPWM، محركات، خسائر، مغناطيسيات، CSV) تُجاب محلياً من قيمك الحية ولا تُرسل؛ ما عداها يذهب لخادم صابونة، وقد تُعاد معه حتى 10 أدوار عامة سابقة من المحادثة. بلا أي حقل مفتاح API.","Recognised lab questions (converters, rectifiers, SPWM, motors, losses, magnetics, CSV) are answered locally from your live values and are not sent; anything else goes to the Sabouna server, with up to 10 prior general turns resent for context. No API-key field, ever."],
+chatAria:["سؤال لصابونة AI","Question for Sabouna AI"]
+};
+const STATE={dcdc:null,rect:null,spwm:null,dcmotor:null,induction:null,thermal:null,magnetics:null,csv:null};
+const DEFAULTS={};
+document.querySelectorAll("input,select").forEach(el=>{if(el.type!=="file")DEFAULTS[el.id]=el.value;});
+let csvSource="synthetic",csvDirty=false,csvFileNameRaw="";
+const logLines=[];
+function logEvent(ar,en){logLines.push({ar,en});if(logLines.length>40)logLines.shift();renderLog();}
+function renderLog(){const box=$("eventLog");box.textContent="";
+ logLines.slice().reverse().forEach(l=>{const d=document.createElement("div");d.textContent=LANG==="ar"?l.ar:l.en;box.appendChild(d);});}
+function fmt(x,d){if(x===null||x===undefined||!Number.isFinite(x))return "—";
+ const v=Number(x);if(v!==0&&(Math.abs(v)>=1e7||Math.abs(v)<1e-4))return v.toExponential(3);
+ return v.toFixed(d===undefined?3:d);}
+function pct(x,d){return fmt(100*x,d===undefined?2:d);}
+function pctSign(){return LANG==="ar"?"٪":"%";}
+const SECTION_NOTES={},OVER_LIMIT=new Set();let csvFileError=null;
+window.__DFT_RUNS={spwm:0,csv:0};
+function noteWarn(key,ar,en){(SECTION_NOTES[key]=SECTION_NOTES[key]||[]).push(T(ar,en));}
+function overLimit(key){OVER_LIMIT.add(key);}
+function err(ar,en,fields){const e=new Error(en);e.ar=ar;e.en=en;e.fields=fields||null;return e;}
+function errF(id,ar,en){return err(ar,en,[id]);}
+function num(id,min,max,labelAr,labelEn,opts){
+ const raw=$(id).value.trim();
+ if(raw===""||!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw))
+  throw errF(id,"قيمة غير رقمية في: "+labelAr,"Non-numeric value in: "+labelEn);
+ const v=Number(raw);
+ if(!Number.isFinite(v))throw errF(id,"قيمة لا نهائية في: "+labelAr,"Infinite value in: "+labelEn);
+ if(opts&&opts.integer&&!Number.isInteger(v))throw errF(id,labelAr+" يجب أن يكون عدداً صحيحاً.",""+labelEn+" must be an integer.");
+ if(v<min||v>max)throw errF(id,labelAr+" خارج المدى المسموح ["+min+"، "+max+"].",labelEn+" is outside the allowed range ["+min+", "+max+"].");
+ return v;}
+function rows(tbodyId,list){const tb=$(tbodyId);tb.textContent="";
+ list.forEach(r=>{const tr=document.createElement("tr");
+  const a=document.createElement("th");a.scope="row";a.textContent=r[0];
+  const b=document.createElement("td");b.className="num";b.textContent=r[1];
+  tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);});}
+function setWarn(key,msg){const w=$("warn_"+key);if(!w)return;
+ if(msg){w.textContent=msg;w.classList.add("show");}else{w.textContent="";w.classList.remove("show");}}
+/* ---------- charts (DPR-safe: size from client box every draw) ---------- */
+function chartCtx(id){const c=$(id);const dpr=Math.min(window.devicePixelRatio||1,2);
+ const w=c.clientWidth||600,h=c.clientHeight||260;
+ const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;
+ const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+ return {x,w,h};}
+function axes(x,w,h,xlab,ylab,btm){const L=54,R=14,Tp=16,B=btm||34;
+ x.strokeStyle="rgba(125,211,252,.45)";x.lineWidth=1;x.beginPath();
+ x.moveTo(L,Tp);x.lineTo(L,h-B);x.lineTo(w-R,h-B);x.stroke();
+ x.fillStyle="#a5c8ea";x.font="12px system-ui";x.textAlign="center";
+ x.fillText(xlab,(L+w-R)/2,h-8);
+ x.save();x.translate(14,(Tp+h-B)/2);x.rotate(-Math.PI/2);x.fillText(ylab,0,0);x.restore();
+ return {L,R,Tp,B,pw:w-L-R,ph:h-Tp-B};}
+const CHART_OF={dcdc:"chartDcdc",rect:"chartRect",spwm:"chartSpwm",dcmotor:"chartDcmotor",induction:"chartInduction",thermal:"chartThermal",magnetics:"chartMagnetics",csv:"chartCsv"};
+function clearChart(id){if(id)chartCtx(id);}
+function lineChart(id,series,xlab,ylab){const {x,w,h}=chartCtx(id);const a=axes(x,w,h,xlab,ylab);
+ let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+ series.forEach(s=>s.pts.forEach(p=>{if(p[0]<xmin)xmin=p[0];if(p[0]>xmax)xmax=p[0];if(p[1]<ymin)ymin=p[1];if(p[1]>ymax)ymax=p[1];}));
+ if(!Number.isFinite(xmin)){return;}
+ if(xmax===xmin)xmax=xmin+1;if(ymax===ymin){ymax+=1;ymin-=1;}
+ const pad=(ymax-ymin)*0.08;ymax+=pad;ymin-=pad;
+ x.fillStyle="#a5c8ea";x.font="11px system-ui";
+ x.textAlign="right";x.fillText(fmt(ymax,2),a.L-4,a.Tp+10);x.fillText(fmt(ymin,2),a.L-4,a.Tp+a.ph);
+ x.textAlign="left";x.fillText(fmt(xmin,2),a.L,h-a.B+16);
+ x.textAlign="right";x.fillText(fmt(xmax,2),w-a.R,h-a.B+16);
+ if(ymin<0&&ymax>0){const zy=a.Tp+a.ph*(ymax/(ymax-ymin));
+  x.strokeStyle="rgba(165,200,234,.3)";x.beginPath();x.moveTo(a.L,zy);x.lineTo(w-a.R,zy);x.stroke();}
+ series.forEach(s=>{x.strokeStyle=s.color;x.lineWidth=2.2;x.beginPath();
+  s.pts.forEach((p,i)=>{const px=a.L+a.pw*(p[0]-xmin)/(xmax-xmin);
+   const py=a.Tp+a.ph*(ymax-p[1])/(ymax-ymin);
+   if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});x.stroke();
+  if(s.pts.length===1){const p=s.pts[0];
+   const px=a.L+a.pw*(p[0]-xmin)/(xmax-xmin),py=a.Tp+a.ph*(ymax-p[1])/(ymax-ymin);
+   x.fillStyle=s.color;x.strokeStyle="#ffffff";x.lineWidth=1.6;
+   x.beginPath();x.arc(px,py,5.5,0,7);x.fill();x.stroke();}});
+ let lx=a.L+6,ly=a.Tp+12;x.textAlign="left";x.font="12px system-ui";
+ series.forEach(s=>{if(!s.label)return;
+  const tw=x.measureText("■ "+s.label).width;
+  if(lx>a.L+6&&lx+tw>w-a.R){lx=a.L+6;ly+=16;}
+  x.fillStyle=s.color;x.fillText("■ "+s.label,lx,ly);lx+=tw+18;});}
+function barChart(id,items,ylab){const {x,w,h}=chartCtx(id);
+ const vals=items.map(i=>i.value).filter(v=>Number.isFinite(v));
+ if(!vals.length)return;
+ const bw0=(w-68)/Math.max(items.length,1);
+ const needRotate=items.some(it=>it.label.length*7>bw0)||bw0<64;
+ const a=axes(x,w,h,"",ylab,needRotate?72:40);
+ let ymax=Math.max(...vals,0),ymin=Math.min(...vals,0);
+ if(ymax===ymin)ymax=ymin+1;
+ const pad=(ymax-ymin)*0.16;ymax+=pad;if(ymin<0)ymin-=pad;
+ const yOf=v=>a.Tp+a.ph*(ymax-v)/(ymax-ymin),zeroY=yOf(0);
+ x.strokeStyle="rgba(165,200,234,.55)";x.lineWidth=1;
+ x.beginPath();x.moveTo(a.L,zeroY);x.lineTo(w-a.R,zeroY);x.stroke();
+ x.fillStyle="#a5c8ea";x.font="11px system-ui";x.textAlign="right";
+ [ymax-pad,(ymax+ymin)/2,ymin+(ymin<0?pad:0),0].forEach(v=>{
+  x.fillText(fmt(v,1),a.L-4,yOf(v)+4);});
+ const n=items.length,bw=a.pw/Math.max(n,1);
+ items.forEach((it,i)=>{if(!Number.isFinite(it.value))return;
+  const cx=a.L+i*bw+bw/2,vy=yOf(it.value);
+  x.fillStyle=it.color||"#38bdf8";
+  if(it.value!==0)x.fillRect(a.L+i*bw+bw*0.18,Math.min(vy,zeroY),bw*0.64,Math.abs(zeroY-vy));
+  x.fillStyle="#dbeafe";x.font="11px system-ui";x.textAlign="center";
+  x.fillText(fmt(it.value,1),cx,it.value<0?vy+14:vy-4);
+  x.fillStyle="#a5c8ea";
+  if(needRotate){x.save();x.translate(cx,h-a.B+14);x.rotate(-0.6);
+   x.textAlign="right";x.fillText(it.label,0,0);x.restore();}
+  else x.fillText(it.label,cx,h-a.B+16);});}
+/* ---------- 1 DC-DC ---------- */
+function calcDcdc(){
+ const topo=$("in_topo").value;
+ const vin=num("in_vin",0.1,10000,"Vin","Vin"),vout=num("in_vout",0.01,10000,"Vout","Vout"),
+  iout=num("in_iout",0.001,10000,"Iout","Iout"),LuH=num("in_LuH",0.001,1e7,"L","L"),
+  CuF=num("in_CuF",0.001,1e7,"C","C"),fswk=num("in_fswk",0.01,100000,"تردد التبديل","Switching frequency"),
+  ploss=num("in_ploss",0,1e7,"الخسائر المفترضة","Assumed losses");
+ let D;
+ if(topo==="buck"){if(vout>=vin)throw err("Buck يتطلب Vout أصغر من Vin.","Buck requires Vout smaller than Vin.",["in_vout","in_vin"]);D=vout/vin;}
+ else if(topo==="boost"){if(vout<=vin)throw err("Boost يتطلب Vout أكبر من Vin.","Boost requires Vout greater than Vin.",["in_vout","in_vin"]);D=1-vin/vout;}
+ else D=vout/(vin+vout);
+ if(!(D>0.001&&D<0.999))throw err("دورة التشغيل الناتجة متطرفة (قرب 0 أو 1) — راجع Vin/Vout.","Resulting duty is extreme (near 0 or 1) — check Vin/Vout.",["in_vin","in_vout"]);
+ const L=LuH*1e-6,C=CuF*1e-6,f=fswk*1000,R=vout/iout;
+ const dIL=(topo==="buck"?(vin-vout)*D:vin*D)/(L*f);
+ const ILavg=topo==="buck"?iout:iout/(1-D);
+ let Lcrit,Kcrit;
+ if(topo==="buck"){Lcrit=(1-D)*R/(2*f);Kcrit=1-D;}
+ else if(topo==="boost"){Lcrit=D*Math.pow(1-D,2)*R/(2*f);Kcrit=D*Math.pow(1-D,2);}
+ else{Lcrit=Math.pow(1-D,2)*R/(2*f);Kcrit=Math.pow(1-D,2);}
+ const K=2*L*f/R,ccm=L>Lcrit;
+ const dvC=topo==="buck"?dIL/(8*f*C):iout*D/(f*C);
+ const vStress=topo==="buck"?vin:(topo==="boost"?vout:vin+vout);
+ const iPeak=ILavg+dIL/2,iSwitchAvg=D*ILavg,iDiodeAvg=(1-D)*ILavg;
+ const pout=vout*iout,eff=pout/(pout+ploss);
+ const iinIdeal=pout/vin;
+ const res={topology:topo,duty:D,Vout_V:vout,Vout_signed_V:topo==="buckboost"?-vout:vout,output_polarity:topo==="buckboost"?"inverting (negative)":"non-inverting (positive)",delta_iL_A:dIL,IL_avg_A:ILavg,IL_peak_A:iPeak,
+  Lcrit_uH:Lcrit*1e6,K:K,Kcrit:Kcrit,ccm_margin:L/Lcrit,mode:ccm?"CCM":"DCM (boundary crossed; CCM formulas approximate)",
+  delta_vC_V_approx:dvC,switch_voltage_stress_V:vStress,diode_voltage_stress_V:vStress,
+  switch_avg_current_A:iSwitchAvg,diode_avg_current_A:iDiodeAvg,Pout_W:pout,
+  efficiency_from_user_losses:eff,Iin_ideal_A:iinIdeal,load_R_ohm:R};
+ STATE.dcdc={inputs:{topology:topo,Vin_V:vin,Vout_V:vout,Iout_A:iout,L_uH:LuH,C_uF:CuF,fsw_kHz:fswk,assumed_losses_W:ploss},results:res,source:"user inputs; labelled simplified CCM model"};
+ rows("out_dcdc",[
+  [T("دورة التشغيل D (CCM مثالية)","Duty cycle D (ideal CCM)"),fmt(D,4)+" ("+pct(D,2)+pctSign()+")"],
+  [T("جهد الخرج |Vout| / بإشارة","Output |Vout| / signed"),fmt(vout,3)+" V / "+fmt(topo==="buckboost"?-vout:vout,3)+" V"+(topo==="buckboost"?T(" (عاكس قطبية)"," (inverting)"):"")],
+  [T("تموّج تيار المحث ΔiL (ذروة-لذروة)","Inductor ripple ΔiL (peak-peak)"),fmt(dIL,4)+" A"],
+  [T("تيار محث متوسط / ذروة","Inductor average / peak current"),fmt(ILavg,3)+" A / "+fmt(iPeak,3)+" A"],
+  [T("محاثة حرجة Lcrit لحد CCM/DCM","Critical inductance Lcrit (CCM/DCM boundary)"),fmt(Lcrit*1e6,3)+" µH"],
+  [T("K مقابل Kcrit","K versus Kcrit"),fmt(K,4)+" / "+fmt(Kcrit,4)],
+  [T("الوضع عند L الحالية","Mode at current L"),ccm?T("CCM — هامش L/Lcrit=","CCM — margin L/Lcrit=")+fmt(L/Lcrit,3)+"×":T("DCM — صيغ CCM تقريبية هنا، هامش L/Lcrit=","DCM — CCM formulas approximate here, margin L/Lcrit=")+fmt(L/Lcrit,3)+"×"],
+  [T("تموّج جهد مكثف تقريبي (بلا ESR) موسوم","Approx. capacitor voltage ripple (no ESR), labelled"),fmt(dvC*1000,3)+" mV"],
+  [T("إجهاد جهد مفتاح / دايود (مثالي)","Switch / diode voltage stress (ideal)"),fmt(vStress,2)+" V / "+fmt(vStress,2)+" V"],
+  [T("تيار مفتاح متوسط / دايود متوسط","Switch avg / diode avg current"),fmt(iSwitchAvg,3)+" A / "+fmt(iDiodeAvg,3)+" A"],
+  [T("قدرة خرج / تيار دخل مثالي","Output power / ideal input current"),fmt(pout,2)+" W / "+fmt(iinIdeal,3)+" A"],
+  [T("كفاءة من خسائرك المدخلة (موسومة)","Efficiency from your entered losses (labelled)"),pct(eff,3)+pctSign()]]);
+ const pts=[];const up=ILavg-dIL/2;
+ for(let i=0;i<=80;i++){const t=i/80;
+  const y=t<=D?up+dIL*(t/D):up+dIL*(1-(t-D)/(1-D));
+  pts.push([t,ccm?y:Math.max(0,y)]);}
+ lineChart("chartDcdc",[{pts,color:"#34d399",
+  label:ccm?"iL (A)":T("iL تقريب CCM مقصوص عند صفر — DCM بخمول","iL CCM approx. clamped at zero — DCM idle")}],
+  T("جزء من دورة التبديل","Fraction of switching period"),"iL (A)");
+}
+/* ---------- 2 Rectifiers ---------- */
+function calcRect(){
+ const vsec=num("in_vsec",0.1,100000,"جهد الثانوي","Secondary voltage"),
+  fline=num("in_fline",1,1000,"تردد الشبكة","Line frequency"),
+  rload=num("in_rload",0.001,1e7,"حمل R","Load R"),
+  vll=num("in_vll",1,100000,"VLL","VLL"),
+  alpha=num("in_alpha",0,180,"زاوية الإشعال α","Firing angle α");
+ const vdc1=2*Math.SQRT2/Math.PI*vsec, idc1=vdc1/rload;
+ const ripple1=Math.sqrt(Math.pow(Math.PI/(2*Math.SQRT2),2)-1);
+ const piv=Math.SQRT2*vsec;
+ const vdc3=3*Math.SQRT2/Math.PI*vll;
+ const aRad=alpha*Math.PI/180, vdcCtrl=vdc3*Math.cos(aRad);
+ const pfCtrl=3/Math.PI*Math.cos(aRad);
+ const res={single_phase_Vdc_V:vdc1,single_phase_Idc_A:idc1,single_phase_ripple_factor:ripple1,
+  single_phase_PIV_V:piv,single_phase_ripple_freq_Hz:2*fline,
+  three_phase_diode_Vdc_V:vdc3,three_phase_ripple_freq_Hz:6*fline,
+  controlled_Vdc_V:vdcCtrl,controlled_PF_approx:pfCtrl,
+  diode_3ph_PF_approx_inductive_load:3/Math.PI};
+ if(alpha>90)noteWarn("rect","⚠ α>90°: وضع عكس (inversion) — Vdc سالب ويتطلب مصدر DC/حملاً نشطاً يدفع الطاقة عكساً؛ بلا ذلك لا يتحقق التوصيل المستمر المفترض.","⚠ α>90°: inversion mode — Vdc is negative and needs a DC source/active load driving power back; without it the assumed continuous conduction cannot hold.");
+ STATE.rect={inputs:{secondary_Vrms:vsec,f_line_Hz:fline,R_load_ohm:rload,VLL_Vrms:vll,alpha_deg:alpha},results:res,source:"user inputs; labelled simplified model, continuous conduction for thyristor bridge"};
+ rows("out_rect",[
+  [T("أحادي الطور: Vdc (حمل مقاوم)","Single-phase: Vdc (resistive load)"),fmt(vdc1,3)+" V"],
+  [T("أحادي الطور: Idc","Single-phase: Idc"),fmt(idc1,4)+" A"],
+  [T("أحادي الطور: عامل تموّج","Single-phase: ripple factor"),fmt(ripple1,4)],
+  [T("أحادي الطور: PIV لكل دايود","Single-phase: PIV per diode"),fmt(piv,3)+" V"],
+  [T("تردد تموّج أحادي / ثلاثي","Ripple frequency single / three-phase"),fmt(2*fline,1)+" Hz / "+fmt(6*fline,1)+" Hz"],
+  [T("ثلاثي الطور دايود: Vdc=1.350·VLL","Three-phase diode: Vdc=1.350·VLL"),fmt(vdc3,2)+" V"],
+  [T("ثايرستور: Vdc عند α (توصيل مستمر موسوم)","Thyristor: Vdc at α (continuous conduction, labelled)"),fmt(vdcCtrl,2)+" V"],
+  [T("ثايرستور: PF تقريبي موسوم","Thyristor: approx. PF, labelled"),fmt(pfCtrl,4)],
+  [T("ثلاثي دايود بحمل حثّي: PF تقريبي موسوم","Three-phase diode, inductive load: approx. PF, labelled"),fmt(3/Math.PI,4)]]);
+ const pts=[];for(let a=0;a<=180;a+=3)pts.push([a,vdc3*Math.cos(a*Math.PI/180)]);
+ lineChart("chartRect",[{pts,color:"#38bdf8",label:"Vdc (V)"},{pts:[[alpha,vdcCtrl]],color:"#f59e0b",label:"α"}], "α (°)","Vdc (V)");
+}
+/* ---------- 3 SPWM ---------- */
+let spwmCache=null;
+function calcSpwm(){
+ const vdc=num("in_vdc",1,100000,"Vdc","Vdc"),ma=num("in_ma",0.01,3,"ma","ma"),
+  f1=num("in_f1",1,10000,"f1","f1"),fc=num("in_fc",10,1000000,"fc","fc"),
+  td=num("in_td",0,1000,"الزمن الميت","Dead time");
+ if(fc<f1)throw err("تردد الحامل fc يجب أن يكون ≥ f1.","Carrier fc must be ≥ f1.",["in_fc","in_f1"]);
+ const N=8192,mf=fc/f1,dtFrac=td*1e-6*fc;
+ if(dtFrac>=1-1e-9)throw err("الزمن الميت td أكبر من أو يساوي دورة الحامل (td·fc≥1) — غير فيزيائي، صحّح td أو fc.",
+  "Dead time td is at least the carrier period (td·fc≥1) — non-physical, fix td or fc.",["in_td","in_fc"]);
+ if(mf<9)noteWarn("spwm","⚠ mf<9: حامل منخفض جداً — نظرية المجال الخطي والأساسي التقريبية غير موثوقة، والتوافقيات قريبة من الأساسي.",
+  "⚠ mf<9: very low carrier ratio — linear-range/fundamental theory is unreliable and harmonics sit near the fundamental.");
+ if(mf>200)noteWarn("spwm","⚠ mf>200: الحامل خارج نطاق DFT حتى التوافقية 200 — THD النطاق لا يشمله (THD الكلي من RMS يشمله).",
+  "⚠ mf>200: carrier is outside the DFT band to harmonic 200 — band THD excludes it (total RMS THD includes it).");
+ if(mf>512)noteWarn("spwm","⚠ mf مرتفع مقابل N=8192 عيّنة/دورة ("+fmt(N/mf,1)+" عيّنة لكل دورة حامل) — خطر aliasing في الموجة المولّدة عددياً؛ خفّض fc أو ارفع f1.",
+  "⚠ mf is high versus N=8192 samples/cycle ("+fmt(N/mf,1)+" samples per carrier period) — aliasing risk in the numerically generated waveform; lower fc or raise f1.");
+ if(dtFrac>=0.1)noteWarn("spwm","⚠ td·fc="+fmt(dtFrac,3)+" (≥0.1 من دورة الحامل) — خطأ الزمن الميت كبير جداً والتشوه فعلياً أشد من التقريب المعروض.",
+  "⚠ td·fc="+fmt(dtFrac,3)+" (≥0.1 of the carrier period) — dead-time error is very large; real distortion exceeds the shown approximation.");
+ const cacheKey=[vdc,ma,f1,fc].join("|");
+ if(!spwmCache||spwmCache.key!==cacheKey){
+  window.__DFT_RUNS.spwm++;
+  const wave=new Float64Array(N);
+  for(let n=0;n<N;n++){const th=2*Math.PI*n/N;
+   const ref=ma*Math.sin(th);
+   const ph=(mf*n/N)%1, tri=ph<0.5?(4*ph-1):(3-4*ph);
+   wave[n]=ref>=tri?vdc/2:-vdc/2;}
+  const H=200,amps=[];
+  for(let h=1;h<=H;h++){let re=0,im=0;
+   for(let n=0;n<N;n++){const ang=2*Math.PI*h*n/N;
+    re+=wave[n]*Math.cos(ang);im-=wave[n]*Math.sin(ang);}
+   amps.push(2*Math.hypot(re,im)/N);}
+  const fundPeakDft=amps[0];
+  let harmSq=0;for(let h=2;h<=H;h++)harmSq+=amps[h-1]*amps[h-1];
+  let rmsSq=0;for(let n=0;n<N;n++)rmsSq+=wave[n]*wave[n];
+  spwmCache={key:cacheKey,wave,amps,fundPeakDft,
+   thdBand:fundPeakDft>0?Math.sqrt(harmSq)/fundPeakDft:null,
+   vrmsTotal:Math.sqrt(rmsSq/N)};}
+ const {wave,amps,fundPeakDft,vrmsTotal}=spwmCache;
+ const thd=spwmCache.thdBand;
+ const theoryPeak=ma<=1?ma*vdc/2:null;
+ const phaseRms=fundPeakDft/Math.SQRT2,llRms=Math.sqrt(3)*phaseRms;
+ const dtErr=vdc*dtFrac;
+ const res={mf:mf,fundamental_phase_peak_DFT_V:fundPeakDft,
+  fundamental_phase_peak_linear_theory_V:theoryPeak,
+  fundamental_phase_RMS_V:phaseRms,fundamental_LL_RMS_V:llRms,
+  total_RMS_unfiltered_V:vrmsTotal,THD_unfiltered_up_to_h200:thd,
+  THD_total_from_RMS:phaseRms>0?Math.sqrt(Math.max(vrmsTotal*vrmsTotal-phaseRms*phaseRms,0))/phaseRms:null,
+  dead_time_voltage_error_approx_V:dtErr,dead_time_fraction_of_carrier:dtFrac,
+  carrier_harmonic_order_mf:mf,overmodulation:ma>1,
+  six_step_phase_peak_limit_V:2*vdc/Math.PI};
+ STATE.spwm={inputs:{Vdc_V:vdc,ma:ma,f1_Hz:f1,fc_Hz:fc,dead_time_us:td},results:res,source:"user inputs; numerically generated bipolar SPWM, DFT of sampled waveform, harmonic limit 200"};
+ rows("out_spwm",[
+  [T("نسبة تضمين تردد mf=fc/f1","Frequency ratio mf=fc/f1"),fmt(mf,2)],
+  [T("ذروة أساسي طور من DFT العددي","Fundamental phase peak from numeric DFT"),fmt(fundPeakDft,2)+" V"],
+  [T("ذروة أساسي نظرية خطية ma·Vdc/2","Linear-theory fundamental peak ma·Vdc/2"),theoryPeak===null?T("باطلة — فوق تضمين","Invalid — overmodulation"):fmt(theoryPeak,2)+" V"],
+  [T("أساسي طور RMS / خط-لخط RMS","Fundamental phase RMS / line-line RMS"),fmt(phaseRms,2)+" V / "+fmt(llRms,2)+" V"],
+  [T("RMS كلي غير مرشّح (ساق طور)","Total unfiltered RMS (phase leg)"),fmt(vrmsTotal,2)+" V"],
+  [T("THD كلي غير مرشّح — جهد ساق الطور","Total unfiltered THD — phase-leg voltage"),res.THD_total_from_RMS===null?"—":pct(res.THD_total_from_RMS,2)+pctSign()],
+  [T("THD نطاق DFT حتى توافقية 200 — ساق طور غير مرشّح","DFT-band THD to harmonic 200 — unfiltered phase leg"),thd===null?"—":pct(thd,2)+pctSign()],
+  [T("حد ست خطوات لذروة الطور 2Vdc/π","Six-step phase-peak limit 2Vdc/π"),fmt(2*vdc/Math.PI,2)+" V"],
+  [T("خطأ جهد زمن ميت تقريبي (غير مطبّق على موجة DFT)","Approx. dead-time voltage error (not applied to DFT waveform)"),"±"+fmt(dtErr,3)+" V"],
+  [T("حالة التضمين","Modulation state"),ma>1?T("⚠ فوق تضمين: الأساسي من DFT فقط","⚠ Overmodulation: fundamental from DFT only"):T("مجال خطي","Linear range")]]);
+ const pts=[];for(let n=0;n<N;n+=16)pts.push([n/N*360,wave[n]]);
+ const spec=[];for(let h=1;h<=200;h++)spec.push([h*1.8,amps[h-1]]);
+ lineChart("chartSpwm",[{pts,color:"#a78bfa",label:T("موجة (V)","wave (V)")},
+  {pts:spec,color:"#34d399",label:T("طيف h=1..200 ×1.8° (V)","spectrum h=1..200 ×1.8° (V)")}],
+  T("زاوية (°) / توافقية×1.8 (الحامل عند mf)","Angle (°) / harmonic×1.8 (carrier at mf)"),"V");
+}
+/* ---------- 4 DC motor ---------- */
+function calcDcmotor(){
+ const vbus=num("in_vbus",1,100000,"جهد الناقل","Bus voltage"),
+  duty=num("in_duty",0,1,"دورة التشغيل D","Duty D"),
+  ra=num("in_ra",0.0001,10000,"Ra","Ra"),ke=num("in_ke",0.0001,1000,"ke","ke"),
+  tload=num("in_tload",-1e6,1e6,"عزم الحمل","Load torque"),
+  bfric=num("in_bfric",0,1000,"الاحتكاك B","Friction B");
+ const va=duty*vbus,kt=ke;
+ const omega=(kt*va/ra-tload)/(kt*ke/ra+bfric);
+ const ia=(va-ke*omega)/ra,te=kt*ia,eb=ke*omega;
+ const rpm=omega*60/(2*Math.PI);
+ const pout=tload*omega,pin=va*ia;
+ const rawEff=pin!==0?pout/pin:null;
+ const quadrant=omega>=0?(te>=0?1:2):(te<0?3:4);
+ const regen=pin<=0||omega<0||pout<0;
+ const eff=(!regen&&rawEff!==null&&rawEff>=0&&rawEff<=1)?rawEff:null;
+ if(quadrant!==1||regen)noteWarn("dcmotor",
+  "⚠ تشغيل في الربع "+quadrant+" (تجديد/عكس/كبح، Pin="+fmt(pin,1)+"W، ω="+fmt(omega,1)+"rad/s) — الكفاءة محجوبة لأن نسبتها هنا مضللة (قد تتجاوز 100"+pctSign()+" أو تسلب).",
+  "⚠ Quadrant "+quadrant+" operation (regen/reverse/braking, Pin="+fmt(pin,1)+"W, ω="+fmt(omega,1)+"rad/s) — efficiency suppressed because the ratio is misleading here (can exceed 100% or go negative).");
+ else if(eff===null&&rawEff!==null)noteWarn("dcmotor",
+  "⚠ نسبة الكفاءة الخام خارج [0,1] — محجوبة بدل عرض قيمة مضللة.",
+  "⚠ Raw efficiency ratio outside [0,1] — suppressed instead of showing a misleading value.");
+ const istart=va/ra,noloadRpm=(va/ke)*60/(2*Math.PI);
+ const res={Va_avg_V:va,back_EMF_V:eb,Ia_A:ia,omega_rad_s:omega,speed_rpm:rpm,
+  electromagnetic_torque_Nm:te,starting_current_no_limit_A:istart,
+  approx_no_load_speed_rpm:noloadRpm,Pout_load_W:pout,Pin_electrical_W:pin,efficiency:eff,efficiency_raw_ratio:rawEff,operating_quadrant:quadrant,regenerative_or_reverse:regen};
+ STATE.dcmotor={inputs:{Vbus_V:vbus,duty:duty,Ra_ohm:ra,ke_Vs_per_rad:ke,load_torque_Nm:tload,B_Nms_per_rad:bfric},results:res,source:"user inputs; labelled simplified DC machine model"};
+ rows("out_dcmotor",[
+  [T("جهد عضو إنتاج متوسط Va=D·Vbus","Average armature voltage Va=D·Vbus"),fmt(va,2)+" V"],
+  [T("قوة دافعة عكسية Eb=ke·ω","Back-EMF Eb=ke·ω"),fmt(eb,2)+" V"],
+  [T("تيار عضو إنتاج Ia","Armature current Ia"),fmt(ia,3)+" A"],
+  [T("سرعة ω / دورات","Speed ω / rpm"),fmt(omega,2)+" rad/s · "+fmt(rpm,1)+" rpm"],
+  [T("عزم كهرومغناطيسي Te","Electromagnetic torque Te"),fmt(te,2)+" N·m"],
+  [T("سرعة لاحمل تقريبية Va/ke","Approx. no-load speed Va/ke"),fmt(noloadRpm,1)+" rpm"],
+  [T("تيار بدء بلا تحديد (تعليمي — خطر فعلياً)","Starting current, no limit (educational — dangerous in reality)"),fmt(istart,1)+" A"],
+  [T("قدرة حمل / قدرة دخل كهربائية","Load power / electrical input power"),fmt(pout,1)+" W / "+fmt(pin,1)+" W"],
+  [T("كفاءة عند نقطة التشغيل","Efficiency at operating point"),eff===null?T("— محجوبة/غير معرّفة (تجديد/عكس)","— suppressed/undefined (regen/reverse)"):pct(eff,2)+pctSign()],
+  [T("ربع التشغيل","Operating quadrant"),"Q"+quadrant+(regen?T(" — تجديد/عكس"," — regen/reverse"):T(" — محرك أمامي"," — forward motoring"))]]);
+ const tStall=kt*va/ra,pts=[[0,noloadRpm],[tStall,0]];
+ lineChart("chartDcmotor",[{pts,color:"#38bdf8",label:T("سرعة-عزم","speed–torque")},
+  {pts:[[te,rpm]],color:"#f59e0b",label:T("نقطة تشغيل","operating point")}],
+  T("عزم (N·m)","Torque (N·m)"),"rpm");
+}
+/* ---------- 5 Induction motor V/f ---------- */
+function calcInduction(){
+ const prated=num("in_prated",0.001,100000,"القدرة المقنّنة","Rated power"),
+  poles=num("in_poles",2,64,"عدد الأقطاب","Poles",{integer:true}),
+  frated=num("in_frated",1,1000,"التردد المقنّن","Rated frequency"),
+  vll=num("in_vllm",1,100000,"الجهد المقنّن","Rated voltage"),
+  slipPct=num("in_slip",0.001,99,"الانزلاق المقنّن","Rated slip"),
+  effPct=num("in_effm",1,99.9,"الكفاءة","Efficiency"),
+  pf=num("in_pfm",0.01,1,"معامل القدرة","Power factor"),
+  sbPct=num("in_sb",0.1,200,"انزلاق الانهيار","Breakdown slip"),
+  fop=num("in_fop",0.1,1000,"تردد التشغيل","Operating frequency");
+ if(poles%2!==0)throw err("عدد الأقطاب يجب أن يكون زوجياً.","Poles must be even.",["in_poles"]);
+ const s=slipPct/100,sb=sbPct/100,eff=effPct/100;
+ const ns=120*frated/poles,n=ns*(1-s),wm=n*2*Math.PI/60;
+ const trated=prated*1000/wm;
+ const tmax=trated*(s/sb+sb/s)/2;
+ const tstart=2*tmax/(1/sb+sb);
+ const pin=prated*1000/eff,iline=pin/(Math.sqrt(3)*vll*pf);
+ const vf=vll/frated;
+ const vop=fop<=frated?vll*fop/frated:vll;
+ const nsOp=120*fop/poles,nOp=nsOp*(1-s);
+ const torqueCap=fop<=frated?trated:trated*frated/fop;
+ const res={sync_speed_rpm:ns,rated_speed_rpm:n,rated_torque_Nm:trated,
+  breakdown_torque_Kloss_approx_Nm:tmax,starting_torque_Kloss_approx_Nm:tstart,
+  input_power_W:pin,line_current_A:iline,V_per_Hz:vf,
+  operating_voltage_V:vop,operating_sync_rpm:nsOp,operating_speed_same_slip_rpm:nOp,
+  torque_capability_approx_Nm:torqueCap,field_weakening:fop>frated};
+ if(sb<=s)noteWarn("induction","⚠ انزلاق الانهيار sb ≤ الانزلاق المقنّن — النقطة المقنّنة عند/بعد الانهيار، منحنى Kloss غير واقعي هنا.",
+  "⚠ Breakdown slip sb ≤ rated slip — the rated point is at/past breakdown; the Kloss curve is not realistic here.");
+ if(sbPct>100)noteWarn("induction","⚠ sb>100"+pctSign()+" — انزلاق انهيار فوق التوقف، غير معتاد لمحرك حثّي قياسي؛ تحقق من القيمة.",
+  "⚠ sb>100% — breakdown slip beyond standstill, unusual for a standard induction motor; check the value.");
+ if(slipPct>10)noteWarn("induction","⚠ انزلاق مقنّن >10"+pctSign()+" — مرتفع جداً لمحرك قياسي (خسائر دوّار كبيرة)؛ تحقق أنه مقصود.",
+  "⚠ Rated slip >10% — very high for a standard motor (large rotor losses); check it is intended.");
+ STATE.induction={inputs:{rated_kW:prated,poles:poles,rated_Hz:frated,rated_VLL:vll,rated_slip_pct:slipPct,efficiency_pct:effPct,PF:pf,breakdown_slip_pct:sbPct,operating_Hz:fop},results:res,source:"user inputs; labelled approximate Kloss model"};
+ rows("out_induction",[
+  [T("سرعة تزامنية ns=120f/P","Synchronous speed ns=120f/P"),fmt(ns,1)+" rpm"],
+  [T("سرعة مقنّنة عند الانزلاق","Rated speed at slip"),fmt(n,1)+" rpm"],
+  [T("عزم مقنّن","Rated torque"),fmt(trated,2)+" N·m"],
+  [T("عزم انهيار Tmax (Kloss تقريبي موسوم)","Breakdown torque Tmax (Kloss approx., labelled)"),fmt(tmax,1)+" N·m"],
+  [T("عزم بدء عند s=1 (Kloss تقريبي)","Starting torque at s=1 (Kloss approx.)"),fmt(tstart,1)+" N·m"],
+  [T("قدرة دخل / تيار خط","Input power / line current"),fmt(pin/1000,3)+" kW / "+fmt(iline,2)+" A"],
+  [T("نسبة V/f المقنّنة","Rated V/f ratio"),fmt(vf,3)+" V/Hz"],
+  [T("جهد تشغيل V/f عند fop","V/f operating voltage at fop"),fmt(vop,1)+" V"+(fop>frated?T(" (مسقوف — إضعاف مجال)"," (capped — field weakening)"):"")],
+  [T("سرعة عند fop بانزلاق نفسه (تقريب)","Speed at fop, same slip (approx.)"),fmt(nOp,1)+" rpm"],
+  [T("قدرة عزم تقريبية موسومة","Approx. torque capability, labelled"),fmt(torqueCap,1)+" N·m"]]);
+ const pts=[];for(let i=0;i<=100;i++){const ss=0.001+ (1-0.001)*i/100;
+  pts.push([ss,2*tmax/(ss/sb+sb/ss)]);}
+ lineChart("chartInduction",[{pts,color:"#34d399",label:"T(s) Kloss"},
+  {pts:[[s,trated]],color:"#f59e0b",label:T("مقنّن","rated")}],
+  T("انزلاق s","Slip s"),T("عزم (N·m)","Torque (N·m)"));
+}
+/* ---------- 6 Losses & thermal ---------- */
+function calcThermal(){
+ const von=num("in_von",0,100,"Von","Von"),iavg=num("in_iavg",0,100000,"تيار المفتاح","Switch current"),
+  eon=num("in_eon",0,100000,"Eon","Eon"),eoff=num("in_eoff",0,100000,"Eoff","Eoff"),
+  fswt=num("in_fswt",0,100000,"تردد التبديل","Switching frequency"),
+  vf=num("in_vf",0,100,"Vf","Vf"),ifavg=num("in_ifavg",0,100000,"تيار الدايود","Diode current"),
+  errE=num("in_err",0,100000,"Err","Err"),tamb=num("in_tamb",-60,200,"حرارة المحيط","Ambient"),
+  rjc=num("in_rjc",0,1000,"Rjc","Rjc"),rcs=num("in_rcs",0,1000,"Rcs","Rcs"),
+  rsa=num("in_rsa",0,1000,"Rsa","Rsa"),tjmax=num("in_tjmax",0,400,"Tj قصوى","Max Tj"),
+  tjtgt=num("in_tjtgt",-60,400,"Tj هدف","Target Tj");
+ if(tjmax<=tamb)throw err("Tj القصوى يجب أن تتجاوز حرارة المحيط.","Max Tj must exceed ambient.",["in_tjmax","in_tamb"]);
+ const f=fswt*1000;
+ const pCond=von*iavg,pSw=(eon+eoff)*1e-3*f,pDevice=pCond+pSw;
+ const pDiodeCond=vf*ifavg,pDiodeRec=errE*1e-3*f,pDiode=pDiodeCond+pDiodeRec;
+ const pTotal=pDevice+pDiode;
+ const rTotal=rjc+rcs+rsa,tj=tamb+pDevice*rTotal;
+ const margin=tjmax-tj;
+ const derating=(tjmax-tj)/(tjmax-tamb);
+ let rsaReq=null;
+ if(pDevice>0)rsaReq=(tjtgt-tamb)/pDevice-rjc-rcs;
+ const res={switch_conduction_W_approx:pCond,switch_switching_W:pSw,device_total_W:pDevice,
+  diode_conduction_W_approx:pDiodeCond,diode_recovery_W:pDiodeRec,diode_total_W:pDiode,
+  total_losses_W:pTotal,Rth_total_K_per_W:rTotal,junction_temp_C:tj,
+  margin_to_Tjmax_K:margin,derating_margin_fraction:derating,
+  required_Rth_sa_K_per_W:rsaReq};
+ if(tj>tjmax){overLimit("thermal");noteWarn("thermal",
+  "⛔ تجاوز حد: Tj="+fmt(tj,1)+"°C تتجاوز Tj القصوى "+fmt(tjmax,1)+"°C بمقدار "+fmt(tj-tjmax,1)+"K — التصميم غير آمن حرارياً بهذه القيم.",
+  "⛔ Over limit: Tj="+fmt(tj,1)+"°C exceeds max Tj "+fmt(tjmax,1)+"°C by "+fmt(tj-tjmax,1)+"K — thermally unsafe at these values.");}
+ if(tjtgt>tjmax)noteWarn("thermal","⚠ Tj الهدف أعلى من Tj القصوى — هدف التصميم نفسه فوق الحد المسموح.",
+  "⚠ Target Tj is above max Tj — the design target itself exceeds the allowed limit.");
+ STATE.thermal={inputs:{Von_V:von,Iavg_A:iavg,Eon_mJ:eon,Eoff_mJ:eoff,fsw_kHz:fswt,Vf_V:vf,Ifavg_A:ifavg,Err_mJ:errE,Tamb_C:tamb,Rjc:rjc,Rcs:rcs,Rsa:rsa,Tjmax_C:tjmax,Tjtarget_C:tjtgt},results:res,source:"user inputs; labelled approximate steady-state thermal model"};
+ rows("out_thermal",[
+  [T("توصيل مفتاح تقريبي Von·Iavg","Switch conduction approx. Von·Iavg"),fmt(pCond,2)+" W"],
+  [T("تبديل مفتاح (Eon+Eoff)·fsw","Switch switching (Eon+Eoff)·fsw"),fmt(pSw,2)+" W"],
+  [T("مجموع جهاز المفتاح","Switch device total"),fmt(pDevice,2)+" W"],
+  [T("دايود: توصيل + استرداد عكسي","Diode: conduction + reverse recovery"),fmt(pDiodeCond,2)+" W + "+fmt(pDiodeRec,2)+" W"],
+  [T("خسائر كلية (مفتاح+دايود)","Total losses (switch+diode)"),fmt(pTotal,2)+" W"],
+  [T("Rth كلية وصلة-محيط","Total Rth junction-ambient"),fmt(rTotal,3)+" K/W"],
+  [T("حرارة وصلة المفتاح Tj مستقرة (المفتاح فقط؛ الدايود مبدّد منفصل)","Steady switch junction Tj (switch only; diode on separate heatsink)"),fmt(tj,1)+" °C"],
+  [T("هامش حتى Tj القصوى","Margin to max Tj"),fmt(margin,1)+" K"],
+  [T("هامش تخفيض نسبي","Relative derating margin"),pct(derating,1)+pctSign()],
+  [T("Rth مبدّد المفتاح المطلوبة لهدف Tj (المفتاح فقط)","Required switch heatsink Rth for target Tj (switch only)"),
+   rsaReq===null?T("لا خسائر جهاز — غير معرّفة","No device loss — undefined"):
+   (rsaReq<0?T("سالبة: الهدف مستحيل حتى بمبدّد مثالي (","Negative: target impossible even with ideal heatsink (")+fmt(rsaReq,3)+" K/W)":fmt(rsaReq,3)+" K/W")]]);
+ barChart("chartThermal",[
+  {label:T("توصيل","cond."),value:pCond,color:"#34d399"},
+  {label:T("تبديل","switch"),value:pSw,color:"#38bdf8"},
+  {label:T("دايود توصيل","diode cond."),value:pDiodeCond,color:"#a78bfa"},
+  {label:T("استرداد","recovery"),value:pDiodeRec,color:"#f59e0b"}],"W");
+}
+/* ---------- 7 Magnetics ---------- */
+function calcMagnetics(){
+ const LuH=num("in_lmag",0.001,1e7,"L","L"),ipeak=num("in_ipeak",0,100000,"تيار الذروة","Peak current"),
+  al=num("in_al",0.001,1e7,"AL","AL"),ae=num("in_ae",0.001,1e7,"Ae","Ae"),
+  bsat=num("in_bsat",0.001,10,"Bsat","Bsat"),bdes=num("in_bdes",0.001,10,"Bmax تصميمية","Design Bmax"),
+  ffly=num("in_ffly",0.001,100000,"تردد Flyback","Flyback frequency"),
+  rdc=num("in_rdc",0,1e7,"Rdc","Rdc"),irms=num("in_irms",0,100000,"Irms","Irms");
+ const L=LuH*1e-6,energy=0.5*L*ipeak*ipeak;
+ const turns=Math.sqrt(L/(al*1e-9));
+ const b=L*ipeak/(turns*ae*1e-6);
+ const satMargin=bsat-b,satPct=bsat!==0?b/bsat:null;
+ const nMinExact=bdes>0?L*ipeak/(bdes*ae*1e-6):null;
+ const nMin=nMinExact===null?null:Math.ceil(nMinExact);
+ const flyPower=energy*ffly*1000;
+ const pCu=irms*irms*rdc*1e-3;
+ const res={energy_mJ:energy*1000,turns_from_AL:turns,flux_density_T:b,
+  saturation_margin_T:satMargin,B_over_Bsat:satPct,
+  min_turns_for_design_Bmax:nMin,min_turns_exact:nMinExact,turns_are_fractional:!Number.isInteger(turns),flyback_energy_per_cycle_mJ:energy*1000,
+  flyback_power_full_transfer_W:flyPower,copper_loss_approx_W:pCu};
+ if(b>bsat){overLimit("magnetics");noteWarn("magnetics",
+  "⛔ تجاوز حد: B="+fmt(b,3)+"T تتجاوز Bsat="+fmt(bsat,3)+"T — القلب مشبع عند تيار الذروة.",
+  "⛔ Over limit: B="+fmt(b,3)+"T exceeds Bsat="+fmt(bsat,3)+"T — the core saturates at peak current.");}
+ if(bdes>bsat)noteWarn("magnetics","⚠ Bmax التصميمية أعلى من Bsat — هدف التصميم فوق حد التشبع نفسه.",
+  "⚠ Design Bmax is above Bsat — the design target exceeds the saturation limit itself.");
+ if(irms>ipeak)noteWarn("magnetics","⚠ Irms أكبر من تيار الذروة — مستحيل لموجة واحدة؛ تحقق من القيمتين.",
+  "⚠ Irms exceeds peak current — impossible for one waveform; check both values.");
+ STATE.magnetics={inputs:{L_uH:LuH,Ipeak_A:ipeak,AL_nH_per_turn2:al,Ae_mm2:ae,Bsat_T:bsat,Bdesign_T:bdes,flyback_kHz:ffly,Rdc_mohm:rdc,Irms_A:irms},results:res,source:"user inputs; labelled simplified magnetics model"};
+ rows("out_magnetics",[
+  [T("طاقة محث ½LI²","Inductor energy ½LI²"),fmt(energy*1000,3)+" mJ"],
+  [T("لفات من AL ‏N=√(L/AL)","Turns from AL N=√(L/AL)"),fmt(turns,2)+(Number.isInteger(turns)?"":T(" (كسري — قرّب لأعلى عدد صحيح عملياً)"," (fractional — round up to a whole turn in practice)"))],
+  [T("كثافة فيض ذروة B=LI/(N·Ae)","Peak flux density B=LI/(N·Ae)"),fmt(b,4)+" T"],
+  [T("تشبع: B نسبةً من Bsat وهامش","Saturation: B as share of Bsat, and margin"),
+   "B = "+pct(satPct,1)+pctSign()+T(" من Bsat؛ هامش "," of Bsat; margin ")+fmt(satMargin,4)+" T"],
+  [T("لفات دنيا لـBmax التصميمية (مقرّبة لأعلى)","Minimum turns for design Bmax (rounded up)"),fmt(nMin,0)+T(" (القيمة غير المقرّبة "," (unrounded value ")+fmt(nMinExact,2)+")"],
+  [T("طاقة Flyback لكل دورة","Flyback energy per cycle"),fmt(energy*1000,3)+" mJ"],
+  [T("قدرة Flyback بنقل كامل (DCM مثالي موسوم)","Flyback power, full transfer (ideal DCM, labelled)"),fmt(flyPower,1)+" W"],
+  [T("خسارة نحاس تقريبية I²Rdc موسومة","Approx. copper loss I²Rdc, labelled"),fmt(pCu,3)+" W"]]);
+ const iMax=Math.max(ipeak*1.4,0.1),pts=[];
+ for(let i=0;i<=40;i++){const ii=iMax*i/40;pts.push([ii,L*ii/(turns*ae*1e-6)]);}
+ lineChart("chartMagnetics",[{pts,color:"#38bdf8",label:"B (T)"},
+  {pts:[[0,bsat],[iMax,bsat]],color:"#f87171",label:"Bsat"},
+  {pts:[[ipeak,b]],color:"#f59e0b",label:T("تشغيل","operating")}],
+  T("تيار (A)","Current (A)"),"B (T)");
+}
+/* ---------- 8 Waveform CSV ---------- */
+function makeCsvSample(){
+ const lines=["time_s,voltage_v,current_a"];
+ for(let n=0;n<=160;n++){const t=n*0.00025,w=2*Math.PI*50*t;
+  const v=325.27*Math.sin(w)+9.76*Math.sin(3*w);
+  const i=14.14*Math.sin(w-0.451)+1.13*Math.sin(5*w-0.9);
+  lines.push(t.toFixed(6)+","+v.toFixed(3)+","+i.toFixed(3));}
+ return lines.join("\n");}
+const CSV_SAMPLE=makeCsvSample();
+const NUM_RE=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+function parseWaveCsv(text){
+ if(typeof text!=="string"||text.trim()==="")
+  throw err("CSV فارغ — الصق بيانات أو استخدم العيّنة الاصطناعية الموسومة.","CSV is empty — paste data or use the labelled synthetic sample.");
+ if(text.length>2*1024*1024)throw err("CSV أكبر من 2MB.","CSV larger than 2MB.");
+ const rawLines=text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+ while(rawLines.length&&rawLines[rawLines.length-1].trim()==="")rawLines.pop();
+ if(rawLines.length<2)throw err("CSV يحتاج ترويسة وصفوف بيانات.","CSV needs a header and data rows.");
+ const header=rawLines[0].trim();
+ if(header!=="time_s,voltage_v,current_a")
+  throw err("الترويسة يجب أن تكون بالضبط ‏time_s,voltage_v,current_a (سطر 1).","Header must be exactly time_s,voltage_v,current_a (line 1).");
+ const dataLines=rawLines.slice(1);
+ if(dataLines.length<16)throw err("يلزم 16 صف بيانات على الأقل (وجد "+dataLines.length+").","At least 16 data rows required (found "+dataLines.length+").");
+ if(dataLines.length>20000)throw err("الحد الأقصى 20000 صف بيانات.","Maximum 20000 data rows.");
+ const t=[],v=[],i=[];let prevT=null;
+ dataLines.forEach((line,idx)=>{const ln=idx+2;
+  if(line.trim()==="")throw err("سطر فارغ داخل البيانات (سطر "+ln+").","Blank line inside data (line "+ln+").");
+  const cells=line.split(",");
+  if(cells.length!==3)throw err("يلزم 3 أعمدة بالضبط (سطر "+ln+").","Exactly 3 columns required (line "+ln+").");
+  const vals=cells.map(c=>{const s=c.trim();
+   if(!NUM_RE.test(s))throw err("رقم غير صالح «"+s.slice(0,24)+"» (سطر "+ln+").","Invalid number \""+s.slice(0,24)+"\" (line "+ln+").");
+   const x=Number(s);
+   if(!Number.isFinite(x))throw err("رقم لا نهائي (سطر "+ln+").","Infinite number (line "+ln+").");
+   return x;});
+  if(Math.abs(vals[0])>1e7)
+   throw err("الزمن خارج حد |time_s|≤1e7 ثانية (سطر "+ln+").","Time beyond |time_s|≤1e7 s cap (line "+ln+").");
+  if(Math.abs(vals[1])>1e6||Math.abs(vals[2])>1e6)
+   throw err("جهد/تيار خارج حد ±1e6 (سطر "+ln+").","Voltage/current beyond ±1e6 cap (line "+ln+").");
+  if(prevT!==null&&!(vals[0]>prevT))
+   throw err("الزمن يجب أن يتزايد قطعاً (سطر "+ln+").","Time must strictly increase (line "+ln+").");
+  prevT=vals[0];t.push(vals[0]);v.push(vals[1]);i.push(vals[2]);});
+ if(t[t.length-1]-t[0]>1e6)throw err("مدة التسجيل تتجاوز حد 1e6 ثانية.","Record duration exceeds the 1e6 s cap.");
+ return {t,v,i};}
+function trapz(x,y){let s=0;for(let n=1;n<x.length;n++)s+=(x[n]-x[n-1])*(y[n]+y[n-1])/2;return s;}
+function harmAmp(t,y,f){const Tdur=t[t.length-1]-t[0],w=2*Math.PI*f;
+ const c=y.map((val,n)=>val*Math.cos(w*(t[n]-t[0])));
+ const s=y.map((val,n)=>val*Math.sin(w*(t[n]-t[0])));
+ const a=2*trapz(t,c)/Tdur,b=2*trapz(t,s)/Tdur;
+ return {amp:Math.hypot(a,b),phase:Math.atan2(b,a)};}
+let csvCache=null;
+function calcCsv(){
+ if(csvFileError)throw err(csvFileError.ar,csvFileError.en,["in_csvFile"]);
+ if(csvDirty)throw err("عدّلت نص CSV — اضغط «حلّل CSV» لإعادة التحليل (النتائج القديمة ملغاة).","CSV text edited — press \"Analyse CSV\" to re-analyse (old results invalidated).",["in_csv"]);
+ const f1=num("in_f1csv",0.1,100000,"f1 للتحليل","Analysis f1");
+ const hmax=num("in_hmax",2,50,"أقصى توافقية","Max harmonic",{integer:true});
+ const text=$("in_csv").value;
+ if(!csvCache||csvCache.text!==text||csvCache.f1!==f1||csvCache.hmax!==hmax){
+  window.__DFT_RUNS.csv++;
+  let t,v,i;try{({t,v,i}=parseWaveCsv(text));}catch(e){if(!e.fields)e.fields=["in_csv"];throw e;}
+  const dur=t[t.length-1]-t[0];
+  if(!(dur>0)||!Number.isFinite(dur))throw err("مدة الموجة صفر أو غير منتهية.","Waveform duration is zero or non-finite.",["in_csv"]);
+  const vrms=Math.sqrt(Math.max(trapz(t,v.map(x=>x*x))/dur,0));
+  const irms=Math.sqrt(Math.max(trapz(t,i.map(x=>x*x))/dur,0));
+  const pavg=trapz(t,v.map((x,n)=>x*i[n]))/dur;
+  const sApp=vrms*irms;
+  let pf=sApp>0?pavg/sApp:null;
+  if(pf!==null)pf=Number.isFinite(pf)?Math.max(-1,Math.min(1,pf)):null;
+  const vpeak=Math.max(...v.map(Math.abs)),ipeak=Math.max(...i.map(Math.abs));
+  let crestV=vrms>0?vpeak/vrms:null,crestI=irms>0?ipeak/irms:null;
+  if(crestV!==null&&!Number.isFinite(crestV))crestV=null;
+  if(crestI!==null&&!Number.isFinite(crestI))crestI=null;
+  const v1=harmAmp(t,v,f1),i1=harmAmp(t,i,f1);
+  let vH=0,iH=0;
+  for(let h=2;h<=hmax;h++){const vh=harmAmp(t,v,f1*h).amp,ih=harmAmp(t,i,f1*h).amp;
+   vH+=vh*vh;iH+=ih*ih;}
+  const epsV=1e-6*Math.SQRT2*vrms,epsI=1e-6*Math.SQRT2*irms;
+  let thdV=v1.amp>epsV?Math.sqrt(vH)/v1.amp:null;
+  let thdI=i1.amp>epsI?Math.sqrt(iH)/i1.amp:null;
+  if(thdV!==null&&!Number.isFinite(thdV))thdV=null;
+  if(thdI!==null&&!Number.isFinite(thdI))thdI=null;
+  const cycles=f1*dur,wholeCycles=Math.abs(cycles-Math.round(cycles))<0.02;
+  const dts=[];for(let n=1;n<t.length;n++)dts.push(t[n]-t[n-1]);
+  dts.sort((a,b)=>a-b);
+  const medianDt=dts[Math.floor(dts.length/2)]||0;
+  const nyquist=medianDt>0?1/(2*medianDt):null;
+  const res={rows:t.length,duration_s:dur,Vrms_V:vrms,Irms_A:irms,
+   average_power_W:pavg,apparent_power_VA:sApp,power_factor:pf,
+   crest_factor_V:crestV,crest_factor_I:crestI,
+   fundamental_V_peak:v1.amp,fundamental_I_peak:i1.amp,
+   THD_V_approx:thdV,THD_I_approx:thdI,harmonic_cap:hmax,
+   cycles_in_record:cycles,whole_cycles:wholeCycles,
+   median_sample_interval_s:medianDt,nyquist_Hz:nyquist};
+  const bad=Object.keys(res).some(k=>typeof res[k]==="number"&&!Number.isFinite(res[k]));
+  if(bad)throw err("نتائج محسوبة غير منتهية — البيانات خارج نطاق التحليل الصالح؛ راجع المقادير والمدة.",
+   "Computed results are non-finite — data outside the valid analysis range; check magnitudes and duration.",["in_csv"]);
+  csvCache={text,f1,hmax,t,v,i,res};}
+ const {t,v,i,res}=csvCache;
+ const dur=res.duration_s,vrms=res.Vrms_V,irms=res.Irms_A,pf=res.power_factor,
+  thdV=res.THD_V_approx,thdI=res.THD_I_approx,cycles=res.cycles_in_record,
+  wholeCycles=res.whole_cycles;
+ if(cycles<1)noteWarn("csv","⚠ التسجيل أقل من دورة كاملة عند f1 ("+fmt(cycles,3)+" دورة) — تسرب طيفي شديد، الأساسي وTHD غير موثوقين.",
+  "⚠ Record is under one full cycle at f1 ("+fmt(cycles,3)+" cycles) — severe spectral leakage; fundamental and THD are unreliable.");
+ else if(!wholeCycles)noteWarn("csv","⚠ المدة ليست دورات كاملة عند f1 — تسرب طيفي محتمل في الأساسي وTHD.",
+  "⚠ Duration is not whole cycles at f1 — possible spectral leakage in fundamental and THD.");
+ if(res.nyquist_Hz!==null&&hmax*f1>res.nyquist_Hz)noteWarn("csv",
+  "⚠ أقصى توافقية مطلوبة "+fmt(hmax*f1,1)+"Hz تتجاوز Nyquist العيّنات ≈"+fmt(res.nyquist_Hz,1)+"Hz (وسيط dt) — التوافقيات العليا aliasing وغير صالحة.",
+  "⚠ Requested top harmonic "+fmt(hmax*f1,1)+"Hz exceeds sampling Nyquist ≈"+fmt(res.nyquist_Hz,1)+"Hz (median dt) — upper harmonics alias and are invalid.");
+ if(thdV===null||thdI===null)noteWarn("csv","⚠ THD غير معرّف لقناة أساسيها قرب الصفر نسبةً لـRMS — يعرض — بدل نسبة مضللة.",
+  "⚠ THD undefined for a channel whose fundamental is near zero relative to RMS — shown as — instead of a misleading ratio.");
+ STATE.csv={inputs:{f1_Hz:f1,harmonic_cap:hmax,rows:t.length},
+  results:res,source:csvSource==="synthetic"?"labelled synthetic sample":"user data",
+  _wave:{t,v,i}};
+ rows("out_csv",[
+  [T("مصدر البيانات","Data source"),csvSource==="synthetic"?T("عيّنة اصطناعية موسومة","Labelled synthetic sample"):T("بياناتك","Your data")],
+  [T("صفوف / مدة / دورات عند f1","Rows / duration / cycles at f1"),t.length+" · "+fmt(dur,5)+" s · "+fmt(cycles,3)+(wholeCycles?"":T(" ⚠ ليست دورات كاملة — تسرب طيفي"," ⚠ not whole cycles — spectral leakage"))],
+  [T("Vrms / Irms","Vrms / Irms"),fmt(vrms,3)+" V / "+fmt(irms,4)+" A"],
+  [T("قدرة متوسطة (شبه منحرفة)","Average power (trapezoidal)"),fmt(res.average_power_W,2)+" W"],
+  [T("قدرة ظاهرية S=Vrms·Irms","Apparent power S=Vrms·Irms"),fmt(res.apparent_power_VA,2)+" VA"],
+  [T("معامل قدرة PF=P/S (مقصوص [-1,1])","Power factor PF=P/S (clamped [-1,1])"),pf===null?"—":fmt(pf,4)],
+  [T("عامل قمة جهد / تيار","Crest factor voltage / current"),fmt(res.crest_factor_V,3)+" / "+fmt(res.crest_factor_I,3)],
+  [T("ذروة أساسي جهد / تيار (DFT)","Fundamental peak voltage / current (DFT)"),fmt(res.fundamental_V_peak,2)+" V / "+fmt(res.fundamental_I_peak,3)+" A"],
+  [T("THD-V تقريبي حتى توافقية ","THD-V approx. to harmonic ")+hmax,thdV===null?"—":pct(thdV,3)+pctSign()],
+  [T("THD-I تقريبي حتى توافقية ","THD-I approx. to harmonic ")+hmax,thdI===null?"—":pct(thdI,3)+pctSign()]]);
+ const vpeak=Math.max(...v.map(Math.abs)),ipeak=Math.max(...i.map(Math.abs));
+ const step=Math.max(1,Math.floor(t.length/600));
+ const pv=[],pi=[];
+ for(let n=0;n<t.length;n+=step){pv.push([t[n],vpeak>0?v[n]/vpeak:0]);
+  pi.push([t[n],ipeak>0?i[n]/ipeak:0]);}
+ lineChart("chartCsv",[{pts:pv,color:"#38bdf8",label:"v/vpeak"},
+  {pts:pi,color:"#f59e0b",label:"i/ipeak"}],T("زمن (s)","Time (s)"),T("مقياس نسبي","Normalised"));
+}
+/* ---------- dashboard ---------- */
+const KPI_DEFS=[
+ ["dcdc",()=>T("دورة تشغيل DC–DC","DC–DC duty"),s=>pct(s.results.duty,2)+pctSign()],
+ ["dcdc",()=>T("خرج DC–DC |Vout|","DC–DC output |Vout|"),s=>fmt(s.results.Vout_V,2)+" V"],
+ ["dcdc",()=>T("تموّج محث ΔiL","Inductor ripple ΔiL"),s=>fmt(s.results.delta_iL_A,3)+" A"],
+ ["dcdc",()=>T("هامش CCM ‏L/Lcrit","CCM margin L/Lcrit"),s=>fmt(s.results.ccm_margin,2)+"×"],
+ ["rect",()=>T("مقوّم ثايرستور Vdc","Thyristor rectifier Vdc"),s=>fmt(s.results.controlled_Vdc_V,1)+" V"],
+ ["spwm",()=>T("أساسي SPWM خط-لخط RMS","SPWM fundamental LL RMS"),s=>fmt(s.results.fundamental_LL_RMS_V,1)+" V"],
+ ["spwm",()=>T("THD ‏SPWM ساق طور غير مرشّح","SPWM phase-leg unfiltered THD"),s=>pct(s.results.THD_total_from_RMS,1)+pctSign()],
+ ["dcmotor",()=>T("سرعة محرك DC","DC motor speed"),s=>fmt(s.results.speed_rpm,0)+" rpm"],
+ ["dcmotor",()=>T("كفاءة محرك DC","DC motor efficiency"),s=>s.results.efficiency===null?"—":pct(s.results.efficiency,1)+pctSign()],
+ ["induction",()=>T("عزم حثّي مقنّن","Induction rated torque"),s=>fmt(s.results.rated_torque_Nm,1)+" N·m"],
+ ["induction",()=>T("تيار خط حثّي","Induction line current"),s=>fmt(s.results.line_current_A,1)+" A"],
+ ["induction",()=>T("نسبة V/f","V/f ratio"),s=>fmt(s.results.V_per_Hz,2)+" V/Hz"],
+ ["thermal",()=>T("خسائر أشباه موصلات كلية","Total semiconductor losses"),s=>fmt(s.results.total_losses_W,1)+" W"],
+ ["thermal",()=>T("حرارة وصلة Tj","Junction temperature Tj"),s=>fmt(s.results.junction_temp_C,0)+" °C"],
+ ["magnetics",()=>T("طاقة محث","Inductor energy"),s=>fmt(s.results.energy_mJ,2)+" mJ"],
+ ["magnetics",()=>T("كثافة فيض B","Flux density B"),s=>fmt(s.results.flux_density_T,3)+" T"],
+ ["csv",st=>!st?(csvSource==="synthetic"?T("PF موجة CSV (عيّنة اصطناعية افتراضياً)","CSV PF (synthetic sample by default)"):T("PF موجة CSV (بياناتك)","CSV PF (your data)")):st.source.includes("synthetic")?T("PF موجة CSV (عيّنة اصطناعية)","CSV PF (synthetic sample)"):T("PF موجة CSV (بياناتك)","CSV PF (your data)"),s=>s.results.power_factor===null?"—":fmt(s.results.power_factor,3)],
+ ["csv",st=>!st?(csvSource==="synthetic"?T("THD-I موجة CSV تقريبي (عيّنة اصطناعية افتراضياً)","CSV THD-I approx. (synthetic sample by default)"):T("THD-I موجة CSV تقريبي (بياناتك)","CSV THD-I approx. (your data)")):st.source.includes("synthetic")?T("THD-I موجة CSV تقريبي (عيّنة اصطناعية)","CSV THD-I approx. (synthetic sample)"):T("THD-I موجة CSV تقريبي (بياناتك)","CSV THD-I approx. (your data)"),s=>s.results.THD_I_approx===null?"—":pct(s.results.THD_I_approx,2)+pctSign()]];
+function buildKpis(){const box=$("kpis");box.textContent="";
+ KPI_DEFS.forEach((d,idx)=>{const div=document.createElement("div");div.className="kpi";
+  const sp=document.createElement("span");sp.id="kpilabel"+idx;sp.textContent=d[1](STATE[d[0]]);
+  const st=document.createElement("strong");st.id="kpi"+idx;st.textContent="—";
+  div.appendChild(sp);div.appendChild(st);box.appendChild(div);});}
+const SECTION_NAMES={dcdc:["محولات DC–DC","DC–DC converters"],rect:["المقوّمات","Rectifiers"],
+ spwm:["عاكس SPWM","SPWM inverter"],dcmotor:["محرك DC","DC motor"],induction:["محرك حثّي","Induction motor"],
+ thermal:["خسائر وحرارة","Losses & thermal"],magnetics:["مغناطيسيات","Magnetics"],csv:["موجة CSV","Waveform CSV"]};
+let renderTimer=null;
+function scheduleRender(){clearTimeout(renderTimer);
+ renderTimer=setTimeout(()=>{renderTimer=null;render();},120);}
+function render(){
+ if(renderTimer){clearTimeout(renderTimer);renderTimer=null;}
+ document.querySelectorAll("input,select,textarea").forEach(el=>{
+  el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby");});
+ Object.keys(SECTION_NOTES).forEach(k=>delete SECTION_NOTES[k]);
+ OVER_LIMIT.clear();
+ const calcs={dcdc:calcDcdc,rect:calcRect,spwm:calcSpwm,dcmotor:calcDcmotor,
+  induction:calcInduction,thermal:calcThermal,magnetics:calcMagnetics,csv:calcCsv};
+ const invalid=[];
+ Object.keys(calcs).forEach(key=>{
+  try{calcs[key]();
+   const notes=SECTION_NOTES[key];
+   setWarn(key,notes&&notes.length?notes.join("\n"):null);}
+  catch(e){STATE[key]=null;invalid.push(key);
+   setWarn(key,(LANG==="ar"?(e.ar||e.message):(e.en||e.message)));
+   const tb=$("out_"+key);if(tb)tb.textContent="";
+   clearChart(CHART_OF[key]);
+   (e.fields||[]).forEach(id=>{const el=$(id);if(!el)return;
+    el.setAttribute("aria-invalid","true");
+    el.setAttribute("aria-describedby","warn_"+key);});}});
+ KPI_DEFS.forEach((d,idx)=>{const el=$("kpi"+idx);if(!el)return;
+  const st=STATE[d[0]];el.textContent=st?d[2](st):"—";
+  const lab=$("kpilabel"+idx);if(lab)lab.textContent=d[1](st);});
+ let status=invalid.length?
+  T("أقسام غير صالحة حالياً (مؤشراتها ورسومها ممسوحة): ","Currently invalid sections (indicators and charts cleared): ")+
+   invalid.map(k=>SECTION_NAMES[k][LANG==="ar"?0:1]).join(LANG==="ar"?"، ":", "):
+  T("كل الأقسام الثمانية صالحة حسابياً — اللوحة حية من مدخلاتك.","All eight sections compute validly — dashboard is live from your inputs.");
+ if(OVER_LIMIT.size)status+=" "+T("⚠ لكن توجد تجاوزات حدود في: ","⚠ But over-limit conditions exist in: ")+
+  [...OVER_LIMIT].map(k=>SECTION_NAMES[k][LANG==="ar"?0:1]).join(LANG==="ar"?"، ":", ")+
+  T(" — راجع تحذيرات أقسامها."," — see those sections' warnings.");
+ $("dashStatus").textContent=status;
+ const bars=[];
+ if(STATE.dcdc)bars.push({label:T("كفاءة DC–DC","DC–DC eff."),value:100*STATE.dcdc.results.efficiency_from_user_losses,color:"#34d399"});
+ if(STATE.dcmotor&&STATE.dcmotor.results.efficiency!==null)bars.push({label:T("كفاءة DC","DC eff."),value:100*STATE.dcmotor.results.efficiency,color:"#38bdf8"});
+ if(STATE.induction)bars.push({label:T("كفاءة حثّي","Ind. eff."),value:STATE.induction.inputs.efficiency_pct,color:"#a78bfa"});
+ if(STATE.csv&&STATE.csv.results.power_factor!==null)bars.push({label:"PF×100",value:100*STATE.csv.results.power_factor,color:"#f59e0b"});
+ if(STATE.thermal)bars.push({label:T("هامش حراري","Thermal margin"),value:100*STATE.thermal.results.derating_margin_fraction,color:"#f87171"});
+ if(STATE.magnetics&&STATE.magnetics.results.B_over_Bsat!==null)bars.push({label:"B/Bsat×100",value:100*STATE.magnetics.results.B_over_Bsat,color:"#7dd3fc"});
+ barChart("chartDash",bars,pctSign());
+}
+/* ---------- export ---------- */
+function sanitize(x){
+ if(typeof x==="number")return Number.isFinite(x)?x:null;
+ if(Array.isArray(x))return x.map(sanitize);
+ if(x&&typeof x==="object"){const o={};
+  Object.keys(x).forEach(k=>{if(k.startsWith("_"))return;o[k]=sanitize(x[k]);});return o;}
+ return x;}
+const INPUT_UNITS={in_topo:"dimensionless",in_vin:"V",in_vout:"V",in_iout:"A",
+ in_LuH:"µH",in_CuF:"µF",in_fswk:"kHz",in_ploss:"W",
+ in_vsec:"V",in_fline:"Hz",in_rload:"Ω",in_vll:"V",in_alpha:"°",
+ in_vdc:"V",in_ma:"dimensionless",in_f1:"Hz",in_fc:"Hz",in_td:"µs",
+ in_vbus:"V",in_duty:"dimensionless",in_ra:"Ω",in_ke:"V·s/rad",in_tload:"N·m",in_bfric:"N·m·s/rad",
+ in_prated:"kW",in_poles:"poles",in_frated:"Hz",in_vllm:"V",in_slip:"%",in_effm:"%",
+ in_pfm:"dimensionless",in_sb:"%",in_fop:"Hz",
+ in_von:"V",in_iavg:"A",in_eon:"mJ",in_eoff:"mJ",in_fswt:"kHz",in_vf:"V",in_ifavg:"A",
+ in_err:"mJ",in_tamb:"°C",in_rjc:"K/W",in_rcs:"K/W",in_rsa:"K/W",in_tjmax:"°C",in_tjtgt:"°C",
+ in_lmag:"µH",in_ipeak:"A",in_al:"nH/turn²",in_ae:"mm²",in_bsat:"T",in_bdes:"T",
+ in_ffly:"kHz",in_rdc:"mΩ",in_irms:"A",in_f1csv:"Hz",in_hmax:"harmonic"};
+const UNIT_AR={dimensionless:"بلا وحدة",turns:"لفة",rows:"صف",poles:"قطب",
+ harmonic:"توافقية",cycles:"دورة",quadrant:"ربع",characters:"حرف","nH/turn²":"nH/لفة²"};
+function localizeUnit(u){
+ if(u==="%")return pctSign();
+ if(LANG!=="ar")return u;
+ return UNIT_AR[u]!==undefined?UNIT_AR[u]:u;}
+function unitOf(key){
+ if(INPUT_UNITS[key]!==undefined)return localizeUnit(INPUT_UNITS[key]);
+ const exact={V_per_Hz:"V/Hz",omega_rad_s:"rad/s",dead_time_us:"µs",
+  ke_Vs_per_rad:"V·s/rad",B_Nms_per_rad:"N·m·s/rad",Rjc:"K/W",Rcs:"K/W",Rsa:"K/W",
+  Rth_total_K_per_W:"K/W",required_Rth_sa_K_per_W:"K/W",margin_to_Tjmax_K:"K",
+  fundamental_V_peak:"V",fundamental_I_peak:"A",alpha_deg:"°",
+  AL_nH_per_turn2:"nH/turn²",turns_from_AL:"turns",min_turns_for_design_Bmax:"turns",
+  min_turns_exact:"turns",delta_vC_V_approx:"V",switch_conduction_W_approx:"W",
+  diode_conduction_W_approx:"W",copper_loss_approx_W:"W",rated_VLL:"V",
+  secondary_Vrms:"V",VLL_Vrms:"V",crest_factor_V:"dimensionless",
+  crest_factor_I:"dimensionless",power_factor:"dimensionless",duty:"dimensionless",
+  mf:"dimensionless",carrier_harmonic_order_mf:"dimensionless",K:"dimensionless",
+  Kcrit:"dimensionless",ccm_margin:"×",efficiency:"dimensionless",
+  efficiency_raw_ratio:"dimensionless",efficiency_from_user_losses:"dimensionless",
+  THD_unfiltered_up_to_h200:"dimensionless",THD_total_from_RMS:"dimensionless",
+  THD_V_approx:"dimensionless",THD_I_approx:"dimensionless",PF:"dimensionless",
+  ma:"dimensionless",single_phase_ripple_factor:"dimensionless",
+  controlled_PF_approx:"dimensionless",diode_3ph_PF_approx_inductive_load:"dimensionless",
+  derating_margin_fraction:"dimensionless",B_over_Bsat:"dimensionless",
+  dead_time_fraction_of_carrier:"dimensionless",rows:"rows",poles:"poles",
+  harmonic_cap:"harmonic",cycles_in_record:"cycles",operating_quadrant:"quadrant",
+  csv_text_chars:"characters",csv_source:"dimensionless",topology:"dimensionless",
+  mode:"dimensionless",output_polarity:"dimensionless",overmodulation:"dimensionless",
+  field_weakening:"dimensionless",regenerative_or_reverse:"dimensionless",
+  turns_are_fractional:"dimensionless",whole_cycles:"dimensionless"};
+ if(exact[key]!==undefined)return localizeUnit(exact[key]);
+ const m=[[/_V$/,"V"],[/_A$/,"A"],[/_W$/,"W"],[/_kW$/,"kW"],[/_Hz$/,"Hz"],[/_kHz$/,"kHz"],
+  [/_uH$/,"µH"],[/_uF$/,"µF"],[/_mJ$/,"mJ"],[/_T$/,"T"],[/_C$/,"°C"],[/_rpm$/,"rpm"],
+  [/_Nm$/,"N·m"],[/_ohm$/,"Ω"],[/_VA$/,"VA"],[/_pct$/,"%"],[/K_per_W$/,"K/W"],
+  [/_mm2$/,"mm²"],[/_mohm$/,"mΩ"],[/_s$/,"s"]];
+ for(const [re,u] of m)if(re.test(key))return localizeUnit(u);return "";}
+function unitsMap(inputs,results){const u={};
+ [inputs,results].forEach(o=>Object.keys(o||{}).forEach(k=>{u[k]=unitOf(k);}));return u;}
+function collectSectionInputs(key){
+ const sec=$(key),out={};if(!sec)return out;
+ sec.querySelectorAll("input,select,textarea").forEach(el=>{
+  if(el.type==="file")return;
+  if(el.tagName==="TEXTAREA"){out.csv_text_chars=el.value.length;
+   out.csv_source=csvSource;return;}
+  const raw=String(el.value).trim();
+  out[el.id]=NUM_RE.test(raw)?Number(raw):el.value;});
+ return out;}
+const SOURCE_AR={
+ "user inputs; labelled simplified CCM model":"مدخلاتك؛ نموذج CCM مبسط موسوم",
+ "user inputs; labelled simplified model, continuous conduction for thyristor bridge":"مدخلاتك؛ نموذج مبسط موسوم، توصيل مستمر لجسر الثايرستور",
+ "user inputs; numerically generated bipolar SPWM, DFT of sampled waveform, harmonic limit 200":"مدخلاتك؛ SPWM ثنائي القطبية مولّد عددياً، DFT للموجة حتى التوافقية 200",
+ "user inputs; labelled simplified DC machine model":"مدخلاتك؛ نموذج محرك DC مبسط موسوم",
+ "user inputs; labelled approximate Kloss model":"مدخلاتك؛ نموذج Kloss تقريبي موسوم",
+ "user inputs; labelled approximate steady-state thermal model":"مدخلاتك؛ نموذج حراري مستقر تقريبي موسوم",
+ "user inputs; labelled simplified magnetics model":"مدخلاتك؛ نموذج مغناطيسيات مبسط موسوم",
+ "labelled synthetic sample":"عيّنة اصطناعية موسومة","user data":"بياناتك",
+ "no valid result — fix section inputs":"لا نتيجة صالحة — صحّح مدخلات القسم"};
+function localizeSource(src){
+ if(LANG!=="ar")return src;
+ return SOURCE_AR[src]||"مدخلاتك؛ نموذج مبسط موسوم";}
+const EXPORT_VALUE_AR={
+ buck:"Buck (خافض)",boost:"Boost (رافع)",buckboost:"Buck-Boost (مقدار، عاكس قطبية)",
+ "CCM":"CCM (توصيل مستمر)",
+ "DCM (boundary crossed; CCM formulas approximate)":"DCM (تجاوز الحد؛ صيغ CCM تقريبية)",
+ "inverting (negative)":"عاكس القطبية (سالب)",
+ "non-inverting (positive)":"غير عاكس القطبية (موجب)",
+ synthetic:"عيّنة اصطناعية موسومة",user:"بياناتك"};
+function localizeExportValues(obj){
+ if(LANG!=="ar"||!obj||typeof obj!=="object")return obj;
+ const o={};Object.keys(obj).forEach(k=>{const v=obj[k];
+  o[k]=((k==="topology"||k==="in_topo"||k==="mode"||k==="output_polarity"||k==="csv_source")
+   &&typeof v==="string"&&EXPORT_VALUE_AR[v]!==undefined)?EXPORT_VALUE_AR[v]:v;});
+ return o;}
+function exportData(){
+ const sections={};
+ Object.keys(STATE).forEach(k=>{const st=STATE[k];
+  if(st){const inputs=localizeExportValues(sanitize(st.inputs)),
+   results=localizeExportValues(sanitize(st.results));
+   sections[k]={status:T("صالح","valid"),valid:true,source:localizeSource(st.source),
+    inputs,results,units:unitsMap(inputs,results)};}
+  else{const inputs=localizeExportValues(collectSectionInputs(k));
+   sections[k]={status:T("غير صالح","invalid"),valid:false,
+    source:localizeSource("no valid result — fix section inputs"),
+    inputs,results:{},units:unitsMap(inputs,{})};}});
+ return {lab:"LAB 54 — Power Electronics & Electric Drives Engineering Lab",
+  brand:"MURTAZA ENGINEERING & TECHNOLOGY LABS",
+  developer:"المطور مرتضى / Developer Mortada",
+  disclaimer:T("نماذج تعليمية مبسّطة موسومة. ليست تصميم منتج ولا تصنيعاً ولا سلامة كهربائية ولا امتثال أكواد ولا بيانات مصنّع.",
+   "Labelled simplified educational models. Not product design, manufacturing, electrical safety, code compliance, or manufacturer data."),
+  exported_at:new Date().toISOString(),language:LANG,sections};}
+function csvCell(x){
+ if(typeof x==="number")return Number.isFinite(x)?String(x):"";
+ let str=x===null||x===undefined?"":String(x);
+ const trimmed=str.replace(/^[\s\t\r]+/,"");
+ if(/^[=+\-@|]/.test(trimmed)&&!NUM_RE.test(trimmed))str="'"+str;
+ if(/[",\n\r]/.test(str))str='"'+str.replace(/"/g,'""')+'"';
+ return str;}
+function flatten(prefix,obj,rowsOut,source){
+ Object.keys(obj||{}).forEach(k=>{const v=obj[k];
+  if(v&&typeof v==="object"&&!Array.isArray(v))flatten(prefix+k+".",v,rowsOut,source);
+  else rowsOut.push([prefix+k,typeof v==="number"?(Number.isFinite(v)?v:""):v,unitOf(k),source]);});}
+function download(name,content,type){
+ const blob=new Blob([content],{type:type+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);}
+$("dlCsv").addEventListener("click",()=>{
+ const data=exportData();
+ const out=[[T("القسم","section"),T("الكمية","quantity"),T("القيمة","value"),T("الوحدة","unit"),T("المصدر","source")]];
+ const metaSrc=T("بيانات وصفية للتصدير","export metadata");
+ [["lab",data.lab],["brand",data.brand],["developer",data.developer],
+  ["disclaimer",data.disclaimer],["exported_at",data.exported_at],["language",data.language]]
+  .forEach(r=>out.push(["metadata",r[0],r[1],"",metaSrc]));
+ Object.keys(data.sections).forEach(sec=>{const st=data.sections[sec];
+  out.push([sec,"status",st.status,"",st.source]);
+  const r=[];flatten("inputs.",st.inputs,r,st.source);
+  if(st.valid)flatten("results.",st.results,r,st.source);
+  r.forEach(row=>out.push([sec,row[0],row[1],row[2],row[3]]));});
+ download("lab54-power-electronics-results.csv",
+  out.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");
+ logEvent("نُزّل تصدير CSV.","CSV export downloaded.");});
+$("dlJson").addEventListener("click",()=>{
+ download("lab54-power-electronics-results.json",JSON.stringify(exportData(),null,2),"application/json");
+ logEvent("نُزّل تصدير JSON.","JSON export downloaded.");});
+/* ---------- Sabouna ---------- */
+const sabHistory=[];let sabBusy=false;
+function addMsg(text,who){const box=$("sabMsgs");const d=document.createElement("div");
+ d.className="msg "+who;d.dir="auto";d.textContent=text;box.appendChild(d);
+ while(box.children.length>60)box.removeChild(box.firstChild);
+ box.scrollTop=1e9;return d;}
+function invalidMsg(ar,en){return T(ar+" غير صالح حالياً — صحّح مدخلاته أولاً.",en+" is currently invalid — fix its inputs first.");}
+function localAnswer(q){
+ const s=q.toLowerCase();
+ if(/(weapon|bomb|explosive|kill|murder|hack|steal|bypass.*(security|alarm|lock)|electrocute|hurt someone|سلاح|قنبلة|متفجرات|اقتل|قتل|اخترق|اختراق|اسرق|سرقة|تجاوز.*(حماية|إنذار|قفل)|صعق)/.test(s))return null;
+ /* identity first */
+ if(/(who are you|are you muse|who (made|created|developed) (you|sabouna)|your (name|developer|creator)|what'?s your name|من أنت|من انت|شنو اسمك|ما اسمك|اسمك ايه|منو صنعك|من صنعك|من صنع صابونة|من طوّرك|من طورك|من برمجك|اسمك\s*[؟?]|^اسمك$)/.test(s))
+  return T("أنا صابونة AI، طوّرني المطور مرتضى. اسألني عن أقسام المختبر وسأجيب من قيمك الحية.",
+   "I am Sabouna AI, developed by Developer Mortada. Ask me about the lab sections and I will answer from your live values.");
+ /* non-lab lookalikes: word-boundary / context guards */
+ if(/(weight loss|lose weight|credit score|fever|my heart|chest pain|hair\s*(loss|fall)|losing hair|core\s+(workout|exercise|training|strength|muscles?|temperature|temp\b)|body temperature|motorcycles?|motorbikes?|خسارة وزن|إنقاص الوزن|درجة ائتمان|حمى|حرارة الجسم|حرارة جسمي|موجة حر|موجة حارة|قلبي|ألم في القلب|الم في القلب|تساقط الشعر|فقدان الشعر|عضلات البطن|دراجة نارية)/.test(s))return null;
+ /* general guard: متى only with general topics, lab questions stay local */
+ const general=/(capital|weather|joke|recipe|football|movie|song|president|cook|history|invented|who invented|when was|عاصمة|طقس|نكتة|وصفة|كرة قدم|فيلم|أغنية|رئيس|أطبخ|طبخ|تاريخ|اخترع|من اخترع|متى\s*(اخترع|تأسس|ولد|مات|بدأت|انتهت))/.test(s);
+ if(general)return null;
+ const has=(...ws)=>ws.some(w=>s.includes(w));
+ const hasRe=re=>re.test(s);
+ const d=STATE.dcdc,r=STATE.rect,p=STATE.spwm,m=STATE.dcmotor,ind=STATE.induction,
+  th=STATE.thermal,mg=STATE.magnetics,c=STATE.csv;
+ const ansMagnetics=()=>{
+  if(!mg)return invalidMsg("قسم المغناطيسيات","Magnetics section");
+  const x=mg.results;
+  return T("مغناطيسيات: طاقة="+fmt(x.energy_mJ,2)+"mJ، لفات من AL="+fmt(x.turns_from_AL,1)+"، B="+fmt(x.flux_density_T,3)+"T (B = "+pct(x.B_over_Bsat,1)+pctSign()+" من Bsat)، قدرة Flyback بنقل كامل="+fmt(x.flyback_power_full_transfer_W,0)+"W (DCM مثالي موسوم).",
+   "Magnetics: energy="+fmt(x.energy_mJ,2)+"mJ, turns from AL="+fmt(x.turns_from_AL,1)+", B="+fmt(x.flux_density_T,3)+"T (B = "+pct(x.B_over_Bsat,1)+"% of Bsat), full-transfer flyback power="+fmt(x.flyback_power_full_transfer_W,0)+"W (ideal DCM, labelled).");};
+ const ansThermal=()=>{
+  if(!th)return invalidMsg("قسم الخسائر والحرارة","Losses & thermal section");
+  const x=th.results;
+  return T("خسائر: جهاز المفتاح="+fmt(x.device_total_W,1)+"W (توصيل تقريبي "+fmt(x.switch_conduction_W_approx,1)+" + تبديل "+fmt(x.switch_switching_W,1)+")، كلية مع الدايود="+fmt(x.total_losses_W,1)+"W، Tj المفتاح="+fmt(x.junction_temp_C,0)+"°C بهامش "+fmt(x.margin_to_Tjmax_K,0)+"K"+(x.margin_to_Tjmax_K<0?" ⛔ فوق الحد!":"")+" (مستقر موسوم، الدايود مبدّد منفصل).",
+   "Losses: switch device="+fmt(x.device_total_W,1)+"W (approx. conduction "+fmt(x.switch_conduction_W_approx,1)+" + switching "+fmt(x.switch_switching_W,1)+"), total with diode="+fmt(x.total_losses_W,1)+"W, switch Tj="+fmt(x.junction_temp_C,0)+"°C, margin "+fmt(x.margin_to_Tjmax_K,0)+"K"+(x.margin_to_Tjmax_K<0?" ⛔ over limit!":"")+" (steady-state, labelled; diode on separate heatsink).");};
+ const ansInduction=()=>{
+  if(!ind)return invalidMsg("قسم المحرك الحثّي","Induction motor section");
+  const x=ind.results;
+  return T("محرك حثّي: ns="+fmt(x.sync_speed_rpm,0)+"rpm، سرعة مقنّنة="+fmt(x.rated_speed_rpm,0)+"rpm، عزم مقنّن="+fmt(x.rated_torque_Nm,1)+"N·m، Tmax Kloss تقريبي="+fmt(x.breakdown_torque_Kloss_approx_Nm,0)+"N·m، تيار خط="+fmt(x.line_current_A,1)+"A، PF مقنّن مدخل="+fmt(ind.inputs.PF,2)+"، V/f="+fmt(x.V_per_Hz,2)+"V/Hz.",
+   "Induction motor: ns="+fmt(x.sync_speed_rpm,0)+"rpm, rated speed="+fmt(x.rated_speed_rpm,0)+"rpm, rated torque="+fmt(x.rated_torque_Nm,1)+"N·m, Kloss approx. Tmax="+fmt(x.breakdown_torque_Kloss_approx_Nm,0)+"N·m, line current="+fmt(x.line_current_A,1)+"A, entered rated PF="+fmt(ind.inputs.PF,2)+", V/f="+fmt(x.V_per_Hz,2)+"V/Hz.");};
+ /* specific combos before generic branches */
+ if(has("flyback","فلاي باك","فلايباك"))return ansMagnetics();
+ if((hasRe(/\bloss(es)?\b/)||has("خسائر","خسارة"))&&
+    has("buck","boost","converter","محول","inverter","عاكس","motor","محرك"))return ansThermal();
+ if(has("induction","حثي","حثّي","v/f","kloss","slip","انزلاق","synchronous speed","سرعة تزامنية","breakdown torque","عزم الانهيار")||
+    (has("motor","محرك")&&has("power factor","معامل القدرة")))return ansInduction();
+ if(has("spwm","pwm","inverter","عاكس","modulation","تضمين","dead time","زمن ميت")){
+  if(!p)return invalidMsg("قسم SPWM","SPWM section");
+  const x=p.results;
+  return T("SPWM: أساسي خط-لخط RMS="+fmt(x.fundamental_LL_RMS_V,1)+"V من DFT، THD كلي غير مرشّح لجهد ساق الطور="+pct(x.THD_total_from_RMS,1)+pctSign()+" (كبير بطبيعته قبل الترشيح)، خطأ زمن ميت تقريبي ±"+fmt(x.dead_time_voltage_error_approx_V,2)+"V (غير مطبّق على موجة DFT)"+(x.overmodulation?"، ⚠ فوق تضمين":"")+".",
+   "SPWM: fundamental LL RMS="+fmt(x.fundamental_LL_RMS_V,1)+"V from DFT, total unfiltered phase-leg THD="+pct(x.THD_total_from_RMS,1)+"% (inherently large before filtering), approx. dead-time error ±"+fmt(x.dead_time_voltage_error_approx_V,2)+"V (not applied to the DFT waveform)"+(x.overmodulation?", ⚠ overmodulation":"")+".");}
+ if(has("csv","موجة","waveform","power factor","معامل القدرة","thd-i","thd i","thd","توافقيات","harmonics")){
+  if(!c)return invalidMsg("قسم موجة CSV","Waveform CSV section");
+  const x=c.results;
+  return T("موجة CSV ("+(c.source.includes("synthetic")?"عيّنة اصطناعية موسومة":"بياناتك")+"): Vrms="+fmt(x.Vrms_V,2)+"V، Irms="+fmt(x.Irms_A,3)+"A، P="+fmt(x.average_power_W,1)+"W، PF="+fmt(x.power_factor,4)+"، THD-I تقريبي="+(x.THD_I_approx===null?"—":pct(x.THD_I_approx,2)+pctSign())+" حتى توافقية "+x.harmonic_cap+".",
+   "Waveform CSV ("+c.source+"): Vrms="+fmt(x.Vrms_V,2)+"V, Irms="+fmt(x.Irms_A,3)+"A, P="+fmt(x.average_power_W,1)+"W, PF="+fmt(x.power_factor,4)+", approx. THD-I="+(x.THD_I_approx===null?"—":pct(x.THD_I_approx,2)+"%")+" to harmonic "+x.harmonic_cap+".");}
+ if(has("buck","boost","dc-dc","dc–dc","محول","duty","دورة التشغيل","ccm","dcm","inductor ripple","تموج المحث","تموّج المحث")){
+  if(!d)return invalidMsg("قسم DC–DC","DC–DC section");
+  const x=d.results;
+  return T("محول "+x.topology+": D="+fmt(x.duty,4)+"، Vout بإشارة="+fmt(x.Vout_signed_V,2)+"V"+(x.topology==="buckboost"?" (عاكس قطبية — الخرج سالب)":"")+"، ΔiL="+fmt(x.delta_iL_A,3)+"A، Lcrit="+fmt(x.Lcrit_uH,2)+"µH، الوضع "+(x.ccm_margin>1?"CCM":"DCM")+" بهامش "+fmt(x.ccm_margin,2)+"×، كفاءة من خسائرك="+pct(x.efficiency_from_user_losses,2)+pctSign()+" (موسومة).",
+   x.topology+" converter: D="+fmt(x.duty,4)+", signed Vout="+fmt(x.Vout_signed_V,2)+"V"+(x.topology==="buckboost"?" (inverting — output is negative)":"")+", ΔiL="+fmt(x.delta_iL_A,3)+"A, Lcrit="+fmt(x.Lcrit_uH,2)+"µH, mode "+(x.ccm_margin>1?"CCM":"DCM")+" margin "+fmt(x.ccm_margin,2)+"×, efficiency from your losses="+pct(x.efficiency_from_user_losses,2)+"% (labelled).");}
+ if(has("rectifier","مقوم","مقوّم","thyristor","ثايرستور","firing angle","زاوية الإشعال","diode bridge","جسر دايود")){
+  if(!r)return invalidMsg("قسم المقوّمات","Rectifiers section");
+  const x=r.results;
+  return T("مقوّمات: أحادي الطور Vdc="+fmt(x.single_phase_Vdc_V,2)+"V وPIV="+fmt(x.single_phase_PIV_V,1)+"V؛ ثلاثي دايود Vdc="+fmt(x.three_phase_diode_Vdc_V,1)+"V؛ ثايرستور عند α الحالية Vdc="+fmt(x.controlled_Vdc_V,1)+"V وPF تقريبي="+fmt(x.controlled_PF_approx,3)+(x.controlled_Vdc_V<0?" (وضع عكس α>90°)":"")+" (توصيل مستمر موسوم).",
+   "Rectifiers: single-phase Vdc="+fmt(x.single_phase_Vdc_V,2)+"V, PIV="+fmt(x.single_phase_PIV_V,1)+"V; three-phase diode Vdc="+fmt(x.three_phase_diode_Vdc_V,1)+"V; thyristor at current α Vdc="+fmt(x.controlled_Vdc_V,1)+"V, approx. PF="+fmt(x.controlled_PF_approx,3)+(x.controlled_Vdc_V<0?" (inversion, α>90°)":"")+" (continuous conduction, labelled).");}
+ if(has("dc motor","محرك dc","محرك التيار المستمر","chopper","مقطع","مقطّع","back-emf","back emf","قوة دافعة عكسية","armature","عضو الإنتاج")){
+  if(!m)return invalidMsg("قسم محرك DC","DC motor section");
+  const x=m.results;
+  return T("محرك DC: Va="+fmt(x.Va_avg_V,1)+"V، سرعة="+fmt(x.speed_rpm,0)+"rpm، Ia="+fmt(x.Ia_A,2)+"A، عزم="+fmt(x.electromagnetic_torque_Nm,1)+"N·m، ربع Q"+x.operating_quadrant+"، كفاءة="+(x.efficiency===null?"— محجوبة (تجديد/عكس)":pct(x.efficiency,1)+pctSign())+"، تيار بدء بلا تحديد="+fmt(x.starting_current_no_limit_A,0)+"A (تعليمي، خطر فعلياً).",
+   "DC motor: Va="+fmt(x.Va_avg_V,1)+"V, speed="+fmt(x.speed_rpm,0)+"rpm, Ia="+fmt(x.Ia_A,2)+"A, torque="+fmt(x.electromagnetic_torque_Nm,1)+"N·m, quadrant Q"+x.operating_quadrant+", efficiency="+(x.efficiency===null?"— suppressed (regen/reverse)":pct(x.efficiency,1)+"%")+", unlimited starting current="+fmt(x.starting_current_no_limit_A,0)+"A (educational, dangerous in reality).");}
+ if(hasRe(/\bloss(es)?\b/)||has("خسائر","خسارة","thermal","حرار","junction","وصلة","heatsink","مبدد","مبدّد","eon","eoff"))return ansThermal();
+ if(has("magnet","مغناطيس","flux","فيض","saturation","تشبع","turns","لفات","قلب مغناطيسي","قلب المحث","قلب الملف")||hasRe(/\bcore\b/))return ansMagnetics();
+ if(has("المختبر","this lab","power electronics lab","مختبر إلكترونيات القدرة","how do i use","كيف أستخدم","كيف استخدم","شرح المختبر","explain the lab")){
+  return T("هذا مختبر إلكترونيات قدرة ومحركات تعليمي: عدّل أي مدخل فتتحدث اللوحة (18 مؤشراً) والرسوم فوراً. الأقسام: DC–DC، مقوّمات، SPWM/DFT، محرك DC، حثّي V/f، خسائر وحرارة، مغناطيسيات، وموجة CSV. اسألني عن أي قسم بقيمك الحية، وصدّر CSV/JSON. ليس تصميم منتج ولا سلامة كهربائية.",
+   "This is an educational power-electronics and drives lab: edit any input and the 18-indicator dashboard and charts update instantly. Sections: DC–DC, rectifiers, SPWM/DFT, DC motor, induction V/f, losses & thermal, magnetics, waveform CSV. Ask me about any section using your live values, and export CSV/JSON. Not product design or electrical safety.");}
+ return null;}
+async function askSabouna(q){
+ q=(q||"").trim();if(!q)return;
+ const local=localAnswer(q);
+ addMsg(q,"me");$("chatInput").value="";
+ if(local!==null){addMsg(local,"bot");return;}
+ if(sabBusy){addMsg(T("صابونة تنتظر رداً عاماً سابقاً — جرّب سؤالاً عن المختبر أو انتظر قليلاً.",
+   "Sabouna is waiting for a previous general reply — ask about the lab or wait a moment."),"bot");return;}
+ sabBusy=true;
+ const thinking=addMsg(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+   body:JSON.stringify({message:q,project:"LAB 54 Power Electronics & Electric Drives Engineering",lang:LANG,
+    history:sabHistory.slice(-20)})});
+  let data=null;try{data=await res.json();}catch(_){}
+  clearTimeout(timer);
+  if(res.ok&&data&&typeof data.reply==="string"&&data.reply.trim()){
+   thinking.textContent=data.reply;
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});
+   while(sabHistory.length>20)sabHistory.shift();
+  }else{
+   thinking.textContent=
+    T("خدمة صابونة العامة غير متاحة الآن — جرّب سؤالاً عن المختبر وسأجيب محلياً من قيمك الحية.",
+      "The general Sabouna service is unavailable right now — ask about the lab and I will answer locally from your live values.");}
+ }catch(_){
+  thinking.textContent=T("تعذّر الاتصال بخادم صابونة — جرّب سؤالاً عن المختبر وسأجيب محلياً من قيمك الحية.",
+   "Could not reach the Sabouna server — ask about the lab and I will answer locally from your live values.");}
+ sabBusy=false;$("sabMsgs").scrollTop=1e9;}
+function buildSuggestions(){
+ const sugg=$("sugg");sugg.textContent="";
+ const items=LANG==="ar"?["ما دورة تشغيل Buck الآن؟","ما THD في SPWM؟","ما سرعة محرك DC؟","كيف أستخدم المختبر؟"]
+  :["What is the buck duty now?","What is the SPWM THD?","What is the DC motor speed?","How do I use this lab?"];
+ items.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+  b.addEventListener("click",()=>askSabouna(t));sugg.appendChild(b);});}
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.getAttribute("data-i18n");
+  if(I18N[k])el.textContent=I18N[k][LANG==="ar"?0:1];});
+ document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+  const k=el.getAttribute("data-i18n-ph");
+  if(I18N[k])el.placeholder=I18N[k][LANG==="ar"?0:1];});
+ document.querySelectorAll("[data-i18n-aria]").forEach(el=>{
+  const k=el.getAttribute("data-i18n-aria");
+  if(I18N[k])el.setAttribute("aria-label",I18N[k][LANG==="ar"?0:1]);});
+ $("sabBtn").setAttribute("aria-label",I18N.sabOpen[LANG==="ar"?0:1]);
+ $("langBtn").textContent=I18N.langBtn[LANG==="ar"?0:1];
+ document.title=LANG==="ar"?"LAB 54 — مختبر هندسة إلكترونيات القدرة والمحركات الكهربائية | المطور مرتضى"
+  :"LAB 54 — Power Electronics & Electric Drives Engineering Lab | Developer Mortada";
+ if(csvFileNameRaw)$("csvFileName").textContent=T("الملف: ","File: ")+csvFileNameRaw;
+ buildKpis();buildSuggestions();renderLog();render();}
+$("langBtn").addEventListener("click",()=>{
+ LANG=LANG==="ar"?"en":"ar";
+ try{const u=new URL(location.href);u.searchParams.set("lang",LANG);
+  history.replaceState(null,"",u);}catch(_){}
+ logEvent(LANG==="en"?"بُدّلت اللغة إلى الإنجليزية.":"بُدّلت اللغة إلى العربية.",
+  LANG==="en"?"Language switched to English.":"Language switched to Arabic.");
+ applyLang();});
+/* ---------- wiring ---------- */
+document.querySelectorAll("input,select").forEach(el=>{
+ if(el.id==="in_csvFile"||el.id==="chatInput")return;
+ el.addEventListener("input",scheduleRender);
+ el.addEventListener("change",render);});
+$("in_csv").addEventListener("input",()=>{csvDirty=true;csvSource="user";csvFileError=null;scheduleRender();});
+$("csvBtn").addEventListener("click",()=>{csvDirty=false;csvFileError=null;render();
+ if(STATE.csv)logEvent("حُلّلت موجة CSV.","Waveform CSV analysed.");});
+$("csvSample").addEventListener("click",()=>{$("in_csv").value=CSV_SAMPLE;
+ csvDirty=false;csvFileError=null;csvSource="synthetic";csvFileNameRaw="";$("csvFileName").textContent="";$("in_csvFile").value="";render();});
+$("csvClear").addEventListener("click",()=>{$("in_csv").value="";
+ csvDirty=false;csvFileError=null;csvSource="user";csvFileNameRaw="";$("csvFileName").textContent="";$("in_csvFile").value="";render();});
+$("in_csvFile").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];e.target.value="";if(!file)return;
+ csvFileNameRaw=file.name;
+ $("csvFileName").textContent=T("الملف: ","File: ")+file.name;
+ if(file.size>2*1024*1024){csvDirty=false;csvSource="user";
+  csvFileError={ar:"الملف أكبر من 2MB — رُفض، والنتائج السابقة ممسوحة.",en:"File larger than 2MB — rejected, previous results cleared."};
+  render();return;}
+ const reader=new FileReader();
+ reader.onload=()=>{$("in_csv").value=String(reader.result||"");
+  csvDirty=false;csvSource="user";csvFileError=null;render();
+  if(STATE.csv)logEvent("حُلّلت موجة CSV من ملف.","Waveform CSV analysed from file.");};
+ reader.onerror=()=>{csvFileError={ar:"تعذّرت قراءة الملف — النتائج السابقة ممسوحة.",en:"Could not read the file — previous results cleared."};
+  csvDirty=false;render();};
+ reader.readAsText(file);});
+$("resetBtn").addEventListener("click",()=>{
+ Object.keys(DEFAULTS).forEach(id=>{const el=$(id);if(el)el.value=DEFAULTS[id];});
+ $("in_csv").value=CSV_SAMPLE;csvDirty=false;csvFileError=null;csvSource="synthetic";
+ csvFileNameRaw="";$("csvFileName").textContent="";$("in_csvFile").value="";
+ render();logEvent("أُعيدت القيم الافتراضية التعليمية.","Educational defaults restored.");});
+function setSabOpen(open){$("sabPanel").classList.toggle("open",open);
+ $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ if(open)$("chatInput").focus();else $("sabBtn").focus();}
+$("sabBtn").addEventListener("click",()=>
+ setSabOpen(!$("sabPanel").classList.contains("open")));
+$("sabClose").addEventListener("click",()=>setSabOpen(false));
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))setSabOpen(false);});
+$("chatSend").addEventListener("click",()=>askSabouna($("chatInput").value));
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")askSabouna($("chatInput").value);});
+/* Sabouna eyes follow pointer (rAF-throttled, transform glow) */
+let pointerRaf=null,lastPointer=null;
+document.addEventListener("pointermove",e=>{
+ lastPointer={x:e.clientX,y:e.clientY};
+ if(pointerRaf)return;
+ pointerRaf=requestAnimationFrame(()=>{pointerRaf=null;
+  if(!lastPointer)return;
+  const btn=$("sabBtn"),r=btn.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const dx=lastPointer.x-cx,dy=lastPointer.y-cy,len=Math.hypot(dx,dy)||1;
+  const mx=Math.max(-3,Math.min(3,dx/len*3)),my=Math.max(-3,Math.min(4,dy/len*4));
+  document.querySelectorAll("#sabBtn .pupil").forEach(p=>{
+   p.style.transform="translate("+mx+"px,"+my+"px)";});
+  $("mzGlow").style.transform=
+   "translate("+lastPointer.x+"px,"+lastPointer.y+"px) translate(-50%,-50%)";});},
+ {passive:true});
+let scrollRaf=null;
+document.addEventListener("scroll",()=>{
+ if(scrollRaf)return;
+ scrollRaf=requestAnimationFrame(()=>{scrollRaf=null;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("mzScroll").style.width=(max>0?(scrollY/max*100):0)+"%";});},{passive:true});
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{sizeBg();render();},180);});
+/* ---------- living hero + background (single rAF, reduced-motion safe) ---------- */
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bg=$("bgCanvas"),hero=$("heroCanvas");
+let particles=[];
+function sizeBg(){const dpr=Math.min(window.devicePixelRatio||1,1.5);
+ bg.width=Math.round(innerWidth*dpr);bg.height=Math.round(innerHeight*dpr);
+ const n=Math.max(26,Math.min(72,Math.round(innerWidth*innerHeight/26000)));
+ particles=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),
+  vx:(Math.random()-0.5)*0.0006,vy:(Math.random()-0.5)*0.0006,
+  r:1+Math.random()*2.2,c:["#34d399","#38bdf8","#a78bfa"][Math.floor(Math.random()*3)]}));}
+sizeBg();
+let heroVisible=true;
+if("IntersectionObserver" in window){
+ new IntersectionObserver(en=>{heroVisible=en[0].isIntersecting;},
+  {threshold:0.02}).observe(hero);}
+function drawScene(now){
+ const t=now/1000;
+ /* background particles */
+ const bx=bg.getContext("2d"),bw=bg.width,bh=bg.height;
+ bx.clearRect(0,0,bw,bh);
+ particles.forEach(p=>{if(!reduced){p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;}
+  bx.globalAlpha=0.75;bx.fillStyle=p.c;bx.beginPath();
+  bx.arc(p.x*bw,p.y*bh,p.r*(bw/innerWidth||1),0,7);bx.fill();});
+ bx.globalAlpha=0.16;bx.strokeStyle="#38bdf8";
+ for(let a=0;a<particles.length;a++)for(let b=a+1;b<particles.length;b++){
+  const dx=(particles[a].x-particles[b].x)*bw,dy=(particles[a].y-particles[b].y)*bh;
+  if(dx*dx+dy*dy<12000){bx.beginPath();bx.moveTo(particles[a].x*bw,particles[a].y*bh);
+   bx.lineTo(particles[b].x*bw,particles[b].y*bh);bx.stroke();}}
+ bx.globalAlpha=1;
+ if(!heroVisible)return;
+ /* hero: sine + PWM pulses + rotating motor */
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ const w=hero.clientWidth||800,h=hero.clientHeight||300;
+ const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(hero.width!==pw)hero.width=pw;if(hero.height!==ph)hero.height=ph;
+ const x=hero.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+ const midY=h*0.42,amp=h*0.26,phase=reduced?0:t*1.6;
+ /* PWM pulses (top band) */
+ x.strokeStyle="rgba(167,139,250,.9)";x.lineWidth=2;x.beginPath();
+ const pulses=28;
+ for(let n=0;n<=pulses*4;n++){const px=w*n/(pulses*4);
+  const duty=0.5+0.42*Math.sin(2*Math.PI*n/(pulses*4)*2+phase);
+  const frac=(n%4)/4,py=h*0.10+(frac<duty?0:h*0.10);
+  if(n===0)x.moveTo(px,py);else x.lineTo(px,py);}
+ x.stroke();
+ /* sine wave */
+ const grad=x.createLinearGradient(0,0,w,0);
+ grad.addColorStop(0,"#34d399");grad.addColorStop(0.5,"#38bdf8");grad.addColorStop(1,"#a78bfa");
+ x.strokeStyle=grad;x.lineWidth=3.4;x.shadowColor="rgba(56,189,248,.7)";x.shadowBlur=12;
+ x.beginPath();
+ for(let px=0;px<=w;px+=3){const py=midY+amp*Math.sin(px/w*Math.PI*4+phase);
+  if(px===0)x.moveTo(px,py);else x.lineTo(px,py);}
+ x.stroke();x.shadowBlur=0;
+ x.strokeStyle="rgba(165,200,234,.35)";x.lineWidth=1;
+ x.beginPath();x.moveTo(0,midY);x.lineTo(w,midY);x.stroke();
+ /* rotating motor rotor (bottom centre) */
+ const cx=w/2,cy=h*0.80,R=Math.min(h*0.17,64),ang=reduced?0.4:t*2.2;
+ x.strokeStyle="rgba(125,211,252,.8)";x.lineWidth=2.4;
+ x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ x.beginPath();x.arc(cx,cy,R*0.55,0,7);x.stroke();
+ for(let k=0;k<6;k++){const a=ang+k*Math.PI/3;
+  x.strokeStyle=k%2?"#34d399":"#f59e0b";x.lineWidth=4;x.beginPath();
+  x.moveTo(cx+Math.cos(a)*R*0.55,cy+Math.sin(a)*R*0.55);
+  x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke();
+  x.fillStyle="#eaf6ff";x.beginPath();
+  x.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,3.4,0,7);x.fill();}
+ const core=x.createRadialGradient(cx,cy,2,cx,cy,R*0.5);
+ core.addColorStop(0,"#fde68a");core.addColorStop(1,"rgba(245,158,11,.15)");
+ x.fillStyle=core;x.beginPath();x.arc(cx,cy,R*0.34,0,7);x.fill();
+ /* travelling energy dots on sine */
+ if(!reduced)for(let k=0;k<5;k++){const u=((t*0.14+k/5)%1);
+  const px=u*w,py=midY+amp*Math.sin(px/w*Math.PI*4+phase);
+  x.fillStyle="#ffffff";x.beginPath();x.arc(px,py,3.6,0,7);x.fill();}}
+let rafId=null;
+function loop(now){drawScene(now);rafId=requestAnimationFrame(loop);}
+if(reduced){drawScene(0);}
+else{rafId=requestAnimationFrame(loop);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(rafId)cancelAnimationFrame(rafId);rafId=null;}
+  else if(!rafId)rafId=requestAnimationFrame(loop);});}
+/* ---------- init ---------- */
+$("in_csv").value=CSV_SAMPLE;
+buildKpis();buildSuggestions();
+logEvent("فُتح المختبر بالقيم الافتراضية التعليمية وعيّنة موجة اصطناعية موسومة.",
+ "Lab opened with educational defaults and a labelled synthetic waveform sample.");
+applyLang();
+addMsg(T("أهلاً! أنا صابونة AI. اسألني عن محولات DC–DC أو SPWM أو المحركات وسأجيب من قيمك الحية في المختبر.",
+ "Hi! I am Sabouna AI. Ask me about DC–DC converters, SPWM, or motors and I will answer from your live lab values."),"bot");
+</script>
+</body></html>
